@@ -40,7 +40,7 @@ export default function Biblioteca() {
     const reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     // Cena animada logo de início, junto do SENAI/créditos: ~5s no total, igual à página Muse,
     // sem botões — a intro abre sozinha ao fim da animação.
-    timerIntro.current = setTimeout(fecharIntro, reduzido ? 900 : 5000);
+    timerIntro.current = setTimeout(fecharIntro, reduzido ? 900 : 6000);
     return () => clearTimeout(timerIntro.current);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -103,8 +103,8 @@ export default function Biblioteca() {
   const [rodada, setRodada] = useState<any>(null); // {fila, indice, pontos, acertos} — 10 desenhos, máx. 1000 pts
   const modeloAtual: any = MODELOS_CHAVE.find((x: any) => x.id === modelo);
   const ordem = useMemo(() => {
-    if (operacao === "abrir") return distancias === "iguais" ? [0, 1, 2] : [2, 0, 1];
-    return distancias === "iguais" ? [2, 1, 0] : [1, 0, 2];
+    if (operacao === "abrir") return distancias === "iguais" ? [2, 1, 0] : [0, 2, 1];
+    return distancias === "iguais" ? [0, 1, 2] : [1, 2, 0];
   }, [distancias, operacao]);
   const passosAtuais: string[] = modo === "trafo" ? PASSOS_TRAFO : ((PASSOS_CHAVE as any)[modelo] || []);
   const detalheAtual: any = ((PASSOS_DETALHE as any)[modo === "trafo" ? "trafo" : modelo] || [])[passo];
@@ -152,7 +152,7 @@ export default function Biblioteca() {
   useEffect(() => { iniciarChaves("faca", "abrir", "iguais"); /* eslint-disable-next-line */ }, []);
 
   function tocarChave(i: number) {
-    const nomes = ["longe do poste", "meio", "perto do poste"];
+    const nomes = ["perto do poste", "meio", "longe do poste"];
     if (passo >= 3) return;
     if (i === ordem[passo]) {
       const novas = [...abertas]; novas[i] = operacao === "abrir"; setAbertas(novas);
@@ -202,7 +202,7 @@ export default function Biblioteca() {
   }
   const svgChaves = () => {
     const xs = distancias === "iguais" ? [78, 178, 278] : [56, 146, 282];
-    const rotulos = ["longe do poste", "meio", "perto do poste"];
+    const rotulos = ["perto do poste", "meio", "longe do poste"];
     return `<svg viewBox="0 0 400 372" width="100%"><rect width="400" height="372" rx="14" fill="#f7f7f5"/>
     <rect y="336" width="400" height="36" fill="#e5e7eb"/>${posteSVG(344,58,340)}
     <rect x="34" y="96" width="330" height="11" fill="#8a9478" stroke="#5f6b52"/>
@@ -242,7 +242,7 @@ export default function Biblioteca() {
               : <div className="intro-cena-espera" aria-hidden="true"><span>⚡</span></div>}
           </div>
           <p id="intro-legenda">{intro.legenda}</p>
-          <div className="intro-barra"><div id="intro-progresso" style={{ animation: "introLoad 5s linear forwards" }} /></div>
+          <div className="intro-barra"><div id="intro-progresso" style={{ animation: "introLoad 6s linear forwards" }} /></div>
 </div>
         </div>
       )}
@@ -300,7 +300,7 @@ export default function Biblioteca() {
         <section id="aba-jogo" className={`painel ${aba === "jogo" ? "ativa" : ""}`}>
           {telaJogo === "modos" && <>
             <h2 className="jogo-titulo">Jogo de treinamento</h2>
-            <p className="jogo-subtitulo">Pontos: <b id="placar">{pontos}</b> · Sequência de acertos: <b id="sequencia">{sequencia}</b></p>
+            <p className="jogo-subtitulo">Errou, o jogo explica a regra com a seção do manual. Pontuação salva no placar. Pontos: <b id="placar">{pontos}</b> · Sequência: <b id="sequencia">{sequencia}</b></p>
             <div className="lista-cards">
               <button type="button" className="card-jogo" onClick={() => ativarModo("chaves")}>
                 <span className="card-secao">MANUAL DE MANOBRAS · ATÉ 34,5 kV</span>

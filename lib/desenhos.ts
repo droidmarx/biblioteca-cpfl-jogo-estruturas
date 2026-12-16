@@ -195,11 +195,11 @@ export const MODELOS_CHAVE=[
  {id:"faca",nome:"Chave faca unipolar",secao:"7.1",clicavel:true,descricao:"Três lâminas unipolares na cruzeta. A sequência muda conforme as distâncias entre as chaves."},
  {id:"fusivel",nome:"Chave fusível / lâmina",secao:"7.3",clicavel:true,descricao:"Porta-fusíveis (ou lâminas) basculantes. Mesma sequência da faca; no fechamento, verificar o engate."},
  {id:"bypass",nome:"Chave by-pass",secao:"7.2",clicavel:true,descricao:"Conjuntos fonte/carga com lâmina horizontal de by-pass (religador/regulador). Sequência igual à da faca; abrir até 90°."},
- {id:"glv",nome:"GLV (grampo de linha viva)",secao:"7.5",clicavel:true,descricao:"Grampo de linha viva no estribo. Retirar e instalar na sequência das distâncias, com vara de manobra."},
- {id:"religadora",nome:"Chave fusível religadora",secao:"7.4",clicavel:false,descricao:"Religadora com bloqueio antes da manobra. Passo a passo na sequência de bloqueio da seção 7.4.4."},
- {id:"omni",nome:"Omni Rupter",secao:"7.6",clicavel:false,descricao:"Chave com câmara de arco e caixa de comando. Operação conjunta das três fases, passo a passo."},
- {id:"tripolar",nome:"Chave tripolar a óleo",secao:"7.8",clicavel:false,descricao:"Tanque de óleo, buchas e indicador. Conferir o equipamento e operar as três fases em conjunto."},
- {id:"capacitor",nome:"Banco de capacitor",secao:"7.7",clicavel:false,descricao:"Células capacitivas com descarga e aterramento antes de qualquer intervenção."}];
+ {id:"glv",nome:"Grampos GLV",secao:"7.5",clicavel:true,descricao:"Grampos GLV nos estribos, com bastão pega-tudo. Sequência orientativa igual à da faca."},
+ {id:"religadora",nome:"Chave fusível religadora",secao:"7.4",clicavel:false,descricao:"Três conjuntos com transferência. Retirar o bloqueio na sequência da seção 7.4.4."},
+ {id:"omni",nome:"Tripolar Omni Rupter",secao:"7.6",clicavel:false,descricao:"Mecânico por olhal/alavanca ou elétrico pelo painel. Respeitar o limite de 100."},
+ {id:"tripolar",nome:"Chave tripolar a óleo",secao:"7.8",clicavel:false,descricao:"Tanque de óleo com indicador ABRE/FECHA e facas do lado da carga."},
+ {id:"capacitor",nome:"Banco de capacitor",secao:"7.7",clicavel:false,descricao:"Células, fusíveis e variantes a óleo, gás ou vácuo. Descarga e aterramento antes de intervir."}];
 export const PASSOS_CHAVE={
  religadora:["Conferir a corrente e os limites sem DAC (6.1)","Bloquear a religadora conforme a sequência de bloqueio (7.4.4)","Abrir as chaves na ordem das distâncias (7.1.1)","Instalar placa de interdição e comunicar o COI"],
  omni:["Conferir carga e limites de manobra (6.1)","Acionar a caixa de comando da Omni Rupter","Confirmar a abertura nas três fases (câmara de arco)","Instalar placa de interdição e comunicar o COI"],
