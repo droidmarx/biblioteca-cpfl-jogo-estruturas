@@ -37,8 +37,9 @@ export default function Biblioteca() {
     localStorage.setItem("cpfl-ultima-intro", cena.id);
     setIntro({ legenda: cena.legenda, svg: cena.svg() });
     const reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    // Cena animada logo de início, junto do SENAI/créditos: ~6,5s no total.
-    timerIntro.current = setTimeout(fecharIntro, reduzido ? 900 : 6500);
+    // Cena animada logo de início, junto do SENAI/créditos: ~6s no total,
+    // sem botões — a intro abre sozinha ao fim da animação.
+    timerIntro.current = setTimeout(fecharIntro, reduzido ? 900 : 6000);
     return () => clearTimeout(timerIntro.current);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -232,11 +233,8 @@ export default function Biblioteca() {
               : <div className="intro-cena-espera" aria-hidden="true"><span>⚡</span></div>}
           </div>
           <p id="intro-legenda">{intro.legenda}</p>
-          <div className="intro-barra"><div id="intro-progresso" style={{ animation: "introLoad 6.5s linear forwards" }} /></div>
-          <div className="intro-botoes intro-acoes">
-            <button id="intro-entrar" type="button" onClick={fecharIntro}>Entrar</button>
-            <button id="intro-pular" type="button" onClick={fecharIntro}>Pular</button>
-          </div></div>
+          <div className="intro-barra"><div id="intro-progresso" style={{ animation: "introLoad 6s linear forwards" }} /></div>
+</div>
         </div>
       )}
 

@@ -308,55 +308,11 @@ a {
   transition: width 0.25s linear;
 }
 
-.intro-acoes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  justify-content: center;
-  margin-top: 20px;
-}
 
-#intro-entrar {
-  padding: 14px 44px;
-  border: 0;
-  border-radius: 999px;
-  background: linear-gradient(180deg, var(--ambar-claro), var(--ambar) 55%, var(--dourado));
-  color: #231600;
-  font-size: 19px;
-  font-weight: 900;
-  letter-spacing: 0.4px;
-  box-shadow: 0 10px 28px rgba(245, 179, 1, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.65);
-  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
-}
 
-#intro-entrar:hover {
-  transform: translateY(-2px);
-  filter: brightness(1.06);
-  box-shadow: 0 14px 34px rgba(245, 179, 1, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.65);
-}
 
-#intro-entrar:active {
-  transform: translateY(0);
-}
 
-#intro-pular {
-  padding: 14px 30px;
-  border: 2px solid rgba(147, 197, 253, 0.55);
-  border-radius: 999px;
-  background: rgba(13, 25, 56, 0.55);
-  color: #bfdbfe;
-  font-size: 17px;
-  font-weight: 700;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
-}
 
-#intro-pular:hover {
-  border-color: var(--azul-eletrico);
-  background: rgba(30, 58, 138, 0.6);
-  transform: translateY(-2px);
-}
 
 /* ============================================================
    Classes genéricas da cena (o JS coloca nos elementos do SVG)
@@ -1413,17 +1369,6 @@ textarea {
     max-height: 38vh;
   }
 
-  .intro-acoes {
-    width: 100%;
-  }
-
-  #intro-entrar {
-    flex: 1 1 180px;
-  }
-
-  #intro-pular {
-    flex: 1 1 120px;
-  }
 
   .modo-jogo {
     flex-basis: 100%;
@@ -1687,7 +1632,6 @@ input#busca,input#pergunta{background:#0c1c31;border:1px solid #2b435f;border-ra
 .intro-selo-senai{padding:10px 28px;border-radius:16px}
 .intro-titulo{font-size:clamp(28px,6vw,44px)}
 .intro-barra{margin:18px auto 0}
-.intro-acoes{margin-top:18px}
 #intro-cena{width:min(760px,100%)}
 @media(max-width:520px){.aba{font-size:15px;height:48px}.conteudo{padding:4px 14px 20px}.topo{padding:10px 14px 8px}}
 
@@ -1706,7 +1650,7 @@ input#busca,input#pergunta{background:#0c1c31;border:1px solid #2b435f;border-ra
 /* Toque confortável em toda a página */
 button,a.btn-pdf,input{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 button:active{transform:scale(.98)}
-.aba,.chip,.sugerida,.modo-jogo,.opcoes button,#jogo-controles button,.btn,#btn-perguntar,#btn-reiniciar-jogo,#intro-entrar,#intro-pular{min-height:52px}
+.aba,.chip,.sugerida,.modo-jogo,.opcoes button,#jogo-controles button,.btn,#btn-perguntar,#btn-reiniciar-jogo{min-height:52px}
 .chip,.sugerida{min-height:48px;display:inline-flex;align-items:center}
 input#busca,input#pergunta{min-height:56px;font-size:16px} /* 16px evita zoom automático no iOS */
 .btn-pdf{min-height:52px}
@@ -1744,7 +1688,7 @@ input#busca,input#pergunta{min-height:56px;font-size:16px} /* 16px evita zoom au
   .familia-cabecalho{padding:16px;font-size:16px}
   .feedback-card{padding:16px;font-size:16px;line-height:1.6}
   #btn-reiniciar-jogo{width:100%;font-size:16px}
-  /* Intro mobile: tudo cabe sem rolar, botões grandes lado a lado */
+  /* Intro mobile: tudo cabe sem rolar, sem botões, abre sozinha */
   #intro{padding:calc(14px + env(safe-area-inset-top,0px)) 16px calc(18px + env(safe-area-inset-bottom,0px));align-items:flex-start}
   .intro-conteudo{margin:auto}
   .intro-selo-senai{padding:8px 24px}
@@ -1754,8 +1698,6 @@ input#busca,input#pergunta{min-height:56px;font-size:16px} /* 16px evita zoom au
   #intro-cena{margin-top:12px}
   #intro-cena svg,.intro-cena-espera{max-height:34vh}
   #intro-legenda{font-size:17px;margin:10px 0 12px}
-  .intro-acoes{width:100%;display:grid;grid-template-columns:1.4fr 1fr;gap:12px;margin-top:16px}
-  #intro-entrar,#intro-pular{min-height:58px;font-size:18px;padding:14px 10px}
   .rodape{padding-bottom:28px}
 }
 @media(max-width:380px){
