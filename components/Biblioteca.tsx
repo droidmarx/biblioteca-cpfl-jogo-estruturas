@@ -6,7 +6,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { MANUAIS, PERGUNTAS } from "../dados/manuais";
 import {
   INTROS, MODELOS_CHAVE, PASSOS_CHAVE, PASSOS_TRAFO, ESTRUTURAS, FAMILIAS, TIPOS,
-  desenhoChave, posteSVG, svgChavePasso, svgEstrutura, svgTrafo, LEGADAS,
+  desenhoChave, posteSVG, svgChavePasso, svgEstrutura, svgTrafo, LEGADAS, PASSOS_DETALHE,
 } from "../lib/desenhos";
 
 const norm = (s = "") => s.toString().normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -19,6 +19,7 @@ export default function Biblioteca() {
   const [aba, setAba] = useState("biblioteca");
   const [intro, setIntro] = useState<{ legenda: string; svg: string } | null>(null);
   const [introSaindo, setIntroSaindo] = useState(false);
+  const [introFase, setIntroFase] = useState(1);
   const [pontos, setPontos] = useState(0);
   const [sequencia, setSequencia] = useState(0);
   const [historicoJogo, setHistoricoJogo] = useState<any[]>([]);
@@ -35,10 +36,14 @@ export default function Biblioteca() {
     localStorage.setItem("cpfl-ultima-intro", cena.id);
     setIntro({ legenda: cena.legenda, svg: cena.svg() });
     const reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    timerIntro.current = setTimeout(fecharIntro, reduzido ? 1000 : 7600);
+    timerIntro.current = setTimeout(() => avancarIntro(reduzido), reduzido ? 500 : 4400);
     return () => clearTimeout(timerIntro.current);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+  function avancarIntro(reduzido = false) {
+    clearTimeout(timerIntro.current); setIntroFase(2);
+    timerIntro.current = setTimeout(fecharIntro, reduzido ? 500 : 5000);
+  }
   function fecharIntro() {
     clearTimeout(timerIntro.current); setIntroSaindo(true);
     setTimeout(() => setIntro(null), 750);
@@ -94,12 +99,14 @@ export default function Biblioteca() {
   const [erradas, setErradas] = useState<string[]>([]);
   const [subEstruturas, setSubEstruturas] = useState("quiz");
   const [quiz, setQuiz] = useState<any>(null);
+  const [rodada, setRodada] = useState<any>(null); // {fila, indice, pontos, acertos} — 10 desenhos, máx. 1000 pts
   const modeloAtual: any = MODELOS_CHAVE.find((x: any) => x.id === modelo);
   const ordem = useMemo(() => {
     if (operacao === "abrir") return distancias === "iguais" ? [0, 1, 2] : [2, 0, 1];
     return distancias === "iguais" ? [2, 1, 0] : [1, 0, 2];
   }, [distancias, operacao]);
   const passosAtuais: string[] = modo === "trafo" ? PASSOS_TRAFO : ((PASSOS_CHAVE as any)[modelo] || []);
+  const detalheAtual: any = ((PASSOS_DETALHE as any)[modo === "trafo" ? "trafo" : modelo] || [])[passo];
 
   function prepararOpcoes(p: number, passos: string[]) {
     if (p >= passos.length) { setOpcoesPasso([]); return; }
@@ -118,12 +125,16 @@ export default function Biblioteca() {
     }
   }
   function iniciarTrafo() { setPasso(0); setErradas([]); prepararOpcoes(0, PASSOS_TRAFO); setFeedback({ html: "Qual é o primeiro passo?", ok: true }); }
-  function novoQuiz() {
-    const [fam, tipo]: any = ESTRUTURAS[Math.floor(Math.random() * ESTRUTURAS.length)];
+  function montarDesenho([fam, tipo]: any) {
     const outras = embaralhar(ESTRUTURAS.filter(([f, t]: any) => f + t !== fam + tipo)).slice(0, 3).map(([f, t]: any) => f + t);
     setQuiz({ fam, tipo, resposta: fam + tipo, opcoes: embaralhar([fam + tipo, ...outras]) });
     setErradas([]);
-    setFeedback({ html: "N normal · M meio-beco · B beco · T central elevada · U sem cruzeta · TE aço 2,80 m", ok: true });
+  }
+  function novoQuiz() { // nova rodada: 10 desenhos sorteados, máx. 1000 pontos (100 por desenho)
+    const fila = embaralhar([...ESTRUTURAS]).slice(0, 10);
+    setRodada({ fila, indice: 0, pontos: 0, acertos: 0, fim: false });
+    montarDesenho(fila[0]);
+    setFeedback({ html: "Rodada de 10 desenhos · vale até 1000 pontos. N normal · M meio-beco · B beco · T central elevada · U sem cruzeta · TE aço 2,80 m", ok: true });
   }
   function ativarModo(m: string) {
     setModo(m);
@@ -153,8 +164,9 @@ export default function Biblioteca() {
     if (texto === passosAtuais[passo]) {
       pontuar(true, "Passo: " + texto, erradas.length ? 40 : 100);
       const p = passo + 1; setPasso(p); setErradas([]);
-      if (p >= passosAtuais.length) { setOpcoesPasso([]); setFeedback({ html: modo === "trafo" ? "✅ Transformador trocado e rede reenergizada, na sequência do manual!" : "✅ Manobra completa, na sequência segura do manual!", ok: true }); }
-      else { prepararOpcoes(p, passosAtuais); setFeedback({ html: "✅ Passo certo! E agora?", ok: true }); }
+      const porque = detalheAtual ? `<br/><small>Por quê: ${detalheAtual.porque}</small>` : "";
+      if (p >= passosAtuais.length) { setOpcoesPasso([]); setFeedback({ html: (modo === "trafo" ? "✅ Transformador trocado e rede reenergizada, na sequência do manual!" : "✅ Manobra completa, na sequência segura do manual!") + porque, ok: true }); }
+      else { prepararOpcoes(p, passosAtuais); setFeedback({ html: "✅ Passo certo!" + porque, ok: true }); }
     } else {
       setErradas(e => [...e, texto]); pontuar(false, "Passo fora de ordem");
       setFeedback({ html: modo === "trafo"
@@ -165,9 +177,17 @@ export default function Biblioteca() {
   function responderEstrutura(o: string) {
     if (!quiz) return;
     if (o === quiz.resposta) {
-      pontuar(true, "Estrutura " + o, erradas.length ? 40 : 100);
-      setFeedback({ html: `✅ É a <b>${o}</b> — ${(FAMILIAS as any)[quiz.fam]} · ${(TIPOS as any)[quiz.tipo]} (manual 92473, seção 6.5).`, ok: true });
-      setTimeout(novoQuiz, 1400);
+      const pts = erradas.length ? 40 : 100;
+      pontuar(true, "Estrutura " + o, pts);
+      const r = rodada ? { ...rodada, pontos: rodada.pontos + pts, acertos: rodada.acertos + (erradas.length ? 0 : 1) } : null;
+      if (r && r.indice + 1 >= r.fila.length) {
+        r.fim = true; setRodada(r);
+        setFeedback({ html: `🏁 Fim da rodada! <b>${r.pontos} de 1000 pontos</b> · ${r.acertos} de 10 desenhos de primeira. Última: <b>${o}</b> — ${(FAMILIAS as any)[quiz.fam]} · ${(TIPOS as any)[quiz.tipo]} (manual 92473, seção 6.5).`, ok: true });
+      } else {
+        if (r) { r.indice += 1; setRodada(r); }
+        setFeedback({ html: `✅ É a <b>${o}</b> — ${(FAMILIAS as any)[quiz.fam]} · ${(TIPOS as any)[quiz.tipo]} (manual 92473, seção 6.5). Rodada: <b>${r ? r.pontos : pts}/1000</b>.`, ok: true });
+        setTimeout(() => { if (r) montarDesenho(r.fila[r.indice]); }, 1400);
+      }
     } else {
       setErradas(e => [...e, o]); pontuar(false, "Estrutura errada (" + o + ")");
       setFeedback({ html: `❌ Era <b>${quiz.resposta}</b> — ${(FAMILIAS as any)[quiz.fam]} · ${(TIPOS as any)[quiz.tipo]}. Dica: poste no centro=N, deslocado=M, na extremidade=B, fase central alta=T, sem cruzeta=U; 1 tangente, 2 ângulo, 3 encabeçamento simples, 4 duplo.`, ok: false });
@@ -200,12 +220,16 @@ export default function Biblioteca() {
               <p className="intro-turma"><span className="selo-turma">TURMA 2026</span></p>
             </div>
           </div>
-          <div id="intro-cena"><Svg html={intro.svg} /></div>
-          <p id="intro-legenda">{intro.legenda}</p>
-          <div className="intro-barra"><div id="intro-progresso" style={{ animation: "introLoad 7.6s linear forwards" }} /></div>
+          {introFase === 2 && <>
+            <div id="intro-cena"><Svg html={intro.svg} /></div>
+            <p id="intro-legenda">{intro.legenda}</p>
+          </>}
+          <div className="intro-barra"><div id="intro-progresso" key={introFase} style={{ animation: `introLoad ${introFase === 1 ? "4.4s" : "5s"} linear forwards` }} /></div>
           <div className="intro-botoes">
-            <button id="intro-entrar" type="button" onClick={fecharIntro}>Entrar</button>
-            <button id="intro-pular" type="button" onClick={fecharIntro}>Pular introdução ⏭</button>
+            {introFase === 1
+              ? <button id="intro-entrar" type="button" onClick={() => avancarIntro()}>Entrar</button>
+              : <button id="intro-entrar" type="button" onClick={fecharIntro}>Entrar no site agora</button>}
+            <button id="intro-pular" type="button" onClick={fecharIntro}>Pular</button>
           </div>
         </div>
       )}
@@ -300,7 +324,7 @@ export default function Biblioteca() {
             </>}
             {modo === "chaves" && !modeloAtual?.clicavel && <>
               <h3>{modeloAtual.nome}</h3>
-              <p>Manobra passo a passo — escolha o próximo passo. Manual de Manobras, seção {modeloAtual.secao}.</p>
+              <p>Manobra passo a passo — Manual de Manobras, seção {modeloAtual.secao}. <b>Passo {Math.min(passo + 1, passosAtuais.length)} de {passosAtuais.length}:</b> {detalheAtual?.prompt || "qual é o próximo passo?"}</p>
               <Svg html={svgChavePasso(modelo, passo, passosAtuais.length)} />
               <div className="opcoes">
                 {opcoesPasso.map(o => <button key={o} type="button" className={erradas.includes(o) ? "errada" : ""} onClick={() => escolherPasso(o)}>{o}</button>)}
@@ -309,7 +333,7 @@ export default function Biblioteca() {
             </>}
             {modo === "trafo" && <>
               <h3>Troca de transformador — passo a passo</h3>
-              <p>Escolha o próximo passo na sequência segura (manual 92483, seção 7.19).</p>
+              <p>Sequência segura (manual 92483, seção 7.19). <b>Passo {Math.min(passo + 1, PASSOS_TRAFO.length)} de {PASSOS_TRAFO.length}:</b> {detalheAtual?.prompt || "qual é o próximo passo?"}</p>
               <Svg html={svgTrafo(passo)} />
               <div className="opcoes">
                 {opcoesPasso.map(o => <button key={o} type="button" className={erradas.includes(o) ? "errada" : ""} onClick={() => escolherPasso(o)}>{o}</button>)}
@@ -339,10 +363,13 @@ export default function Biblioteca() {
             </>}
             {modo === "estruturas" && subEstruturas === "quiz" && quiz && <>
               <h3>Que estrutura é esta?</h3>
+              {rodada && <p><b>Desenho {Math.min(rodada.indice + 1, 10)} de 10</b> · Rodada: <b>{rodada.pontos} de 1000 pontos</b></p>}
               <p>Observe cruzeta, posição do poste, isoladores e condutores (frontal + vista de cima).</p>
               <Svg html={svgEstrutura(quiz.fam, quiz.tipo, false)} />
               <div className="opcoes">
-                {quiz.opcoes.map((o: string) => <button key={o} type="button" className={erradas.includes(o) ? "errada" : ""} onClick={() => responderEstrutura(o)}>{o}</button>)}
+                {rodada?.fim
+                  ? <button type="button" onClick={novoQuiz}>🎯 Nova rodada (10 desenhos)</button>
+                  : quiz.opcoes.map((o: string) => <button key={o} type="button" className={erradas.includes(o) ? "errada" : ""} onClick={() => responderEstrutura(o)}>{o}</button>)}
               </div>
             </>}
           </div>

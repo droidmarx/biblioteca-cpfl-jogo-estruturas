@@ -108,7 +108,7 @@ export function svgEstrutura(fam,tipo,mostrarCodigo=false){
   let s=`<svg viewBox="0 0 400 ${comTopo?330:226}" width="100%" role="img" aria-label="Estrutura ${fam}${tipo}">
   <rect width="400" height="${comTopo?330:226}" rx="10" fill="#f7fafc"/>
   <text x="10" y="18" font-size="9" letter-spacing="1" fill="#8a939c">VISTA FRONTAL</text>`;
-  s+=cotaSVG(xs[0],xs[1],xs[2],rotCota[0],rotCota[1]);
+  if(fam!=="U")s+=cotaSVG(xs[0],xs[1],xs[2],rotCota[0],rotCota[1]);
   s+=posteSVG(px,fam==="U"?66:tipo===3?44:66,196);
   if(fam==="U"){
     s+=`<rect x="${px-6}" y="52" width="12" height="92" fill="#8a939c" stroke="#4b5563"/>
@@ -117,7 +117,7 @@ export function svgEstrutura(fam,tipo,mostrarCodigo=false){
     s+=xs.map((x,i)=>isolPinoSVG(x,i===1?64:96)).join("");
     s+=`<text x="58" y="72" font-size="10" fill="#5b6670">isolador de pino</text>`;
   }else{
-    const w=296,x0=52;
+    const w=fam==="TE"?356:296,x0=fam==="TE"?22:52;
     const corCruzeta=fam==="TE"?"#7d8791":"#8a9a7b";
     s+=`<rect x="${x0}" y="${cy}" width="${w}" height="11" fill="${corCruzeta}" stroke="#5d6e55" stroke-width="1"/>
     <rect x="${px-13}" y="${cy-3}" width="26" height="17" fill="#9aa3ab" stroke="#6b7280"/>`;
@@ -207,7 +207,7 @@ export function desenhoChave(modelo,x,aberta){
     <path d="M${x} 174 q6 34 -4 64" stroke="#111827" stroke-width="2.5" fill="none"/>`;}
 
 export function svgChavePasso(modelo,passo,total){
-  const comum=`<rect width="400" height="${comTopo?330:226}" rx="10" fill="#f7fafc"/><rect y="268" width="400" height="32" fill="#e5e7eb"/>${posteSVG(200,54,272)}
+  const comum=`<rect width="400" height="300" rx="10" fill="#f7fafc"/><rect y="268" width="400" height="32" fill="#e5e7eb"/>${posteSVG(200,54,272)}
   <rect x="60" y="82" width="280" height="11" fill="#8a9a7b" stroke="#5d6e55"/>`;
   let desenho="";
   if(modelo==="religadora")desenho=[110,200,290].map(x=>`<rect x="${x-20}" y="104" width="40" height="66" rx="9" fill="#475569" stroke="#1e293b"/><circle cx="${x}" cy="96" r="8" fill="#fbbf24"/><path d="M${x} 170 v44" stroke="#111827" stroke-width="2.5"/>`).join("")+
@@ -246,3 +246,37 @@ export function svgTrafo(passo){
   ${passo>=7?`<circle cx="200" cy="120" r="34" fill="#facc15" opacity=".35"/><text x="200" y="322" text-anchor="middle" font-size="12" font-weight="bold" fill="#15803d">⚡ Energia restabelecida!</text>`:
     `<text x="200" y="322" text-anchor="middle" font-size="11" fill="#475569">passo ${Math.min(passo+1,8)} de 8 · manual 92483, seção 7.19</text>`}
   </svg>`;}
+
+// Textos completos dos passos: prompt (pergunta da etapa) + por quê citando a seção,
+// alinhados por índice com PASSOS_CHAVE / PASSOS_TRAFO.
+export const PASSOS_DETALHE={
+ religadora:[
+  {prompt:"Antes de tocar na religadora, o que conferir?",porque:"A manobra só é permitida dentro dos limites de corrente sem DAC; acima deles é preciso o desligamento programado (manual de Manobras, seção 6.1)."},
+  {prompt:"Corrente dentro do limite. Qual o próximo passo?",porque:"A religadora precisa estar bloqueada na sequência de bloqueio para não religar sozinha durante a manobra (seção 7.4.4)."},
+  {prompt:"Religadora bloqueada. Como abrir as chaves?",porque:"A ordem segue as distâncias entre as chaves: iguais, da mais distante para a mais perto do poste; diferentes, pela regra da chave do meio (seção 7.1.1)."},
+  {prompt:"Chaves abertas. Como encerrar a manobra?",porque:"A placa de interdição sinaliza o circuito impedido e o COI precisa registrar a manobra (seção 7.4)."}],
+ omni:[
+  {prompt:"Antes de manobrar a Omni Rupter, o que conferir?",porque:"Conferir carga e limites de manobra evita operar fora da capacidade do equipamento (seção 6.1)."},
+  {prompt:"Limites conferidos. Como operar a Omni Rupter?",porque:"A operação é pela caixa de comando, que aciona as três fases em conjunto (seção 7.6)."},
+  {prompt:"Comando acionado. O que confirmar?",porque:"A câmara de arco extingue o arco na abertura; é preciso confirmar a abertura nas três fases (seção 7.6)."},
+  {prompt:"Abertura confirmada. Como encerrar?",porque:"Placa de interdição e comunicação ao COI fecham a manobra com segurança (seção 7.6)."}],
+ tripolar:[
+  {prompt:"Antes de manobrar a tripolar a óleo, o que conferir?",porque:"Nível do óleo e indicador mostram se o equipamento está apto; somam-se os limites de manobra (seções 6.1 e 7.8)."},
+  {prompt:"Equipamento apto. Como operar?",porque:"A alavanca aciona simultaneamente as três fases imersas em óleo (seção 7.8)."},
+  {prompt:"Alavanca acionada. O que confirmar?",porque:"Confirmar nas buchas que as três fases abriram/fecharam de fato (seção 7.8)."},
+  {prompt:"Confirmado. Como encerrar a manobra?",porque:"Placa de interdição e aviso ao COI registram o estado do circuito (seção 7.8)."}],
+ capacitor:[
+  {prompt:"Qual o primeiro passo no banco de capacitor?",porque:"Desligar o banco pela chave retira a alimentação das células (seção 7.7)."},
+  {prompt:"Banco desligado. Pode intervir já?",porque:"Não: as células guardam carga e precisam do tempo de descarga antes de qualquer toque (seção 7.7)."},
+  {prompt:"Descarga aguardada. O que fazer antes de intervir?",porque:"O aterramento do banco elimina carga residual e protege a equipe (seção 7.7)."},
+  {prompt:"Banco aterrado. Como encerrar?",porque:"Placa de interdição e comunicação ao COI sinalizam a intervenção (seção 7.7)."}],
+ trafo:[
+  {prompt:"Como começa a troca do transformador?",porque:"APR, sinalização e delimitação organizam os riscos antes de qualquer manobra (manual 92483, seção 7.19)."},
+  {prompt:"Área pronta. Qual o próximo passo?",porque:"Comunicar o COI e desenergizar abrindo as chaves retira a alimentação do transformador (seção 7.19)."},
+  {prompt:"Desenergizado. Pode desconectar?",porque:"Antes é obrigatório detectar ausência de tensão e instalar o aterramento temporário (seção 7.19)."},
+  {prompt:"Aterrado e sem tensão. E agora?",porque:"Desconectar jumpers da AT e cabos da BT libera o transformador para a retirada (seção 7.19)."},
+  {prompt:"Transformador livre. Como retirar?",porque:"O içamento com talha de corrente retira o equipamento avariado com controle da carga (seção 7.19)."},
+  {prompt:"Avariado retirado. Qual o próximo passo?",porque:"Instalar o novo e conferir o TAP garante a tensão de saída correta (seção 7.19)."},
+  {prompt:"Novo no poste e TAP conferido. E agora?",porque:"Conectar AT e BT com reapertos evita mau contato e aquecimento (seção 7.19)."},
+  {prompt:"Tudo conectado. Como finalizar?",porque:"Só então retirar o aterramento, fechar as chaves e testar a tensão entregue (seção 7.19)."}]
+};
