@@ -1,4 +1,6 @@
-setTimeout(()=>{const i=document.getElementById('intro');i.style.opacity=0;setTimeout(()=>i.remove(),750)},3000);
+let introFechada=false;function fecharIntro(){if(introFechada)return;introFechada=true;const i=document.getElementById('intro');if(!i)return;i.style.opacity=0;setTimeout(()=>i.remove(),750)}
+document.getElementById('pular-intro').addEventListener('click',fecharIntro);
+setTimeout(fecharIntro,window.matchMedia('(prefers-reduced-motion: reduce)').matches?900:6000);
 let pontos=0;const $=id=>document.getElementById(id);
 function render(f=''){ $('lista').innerHTML=window.MANUAIS.map(m=>{const caps=m.capitulos.filter(c=>(m.titulo+c.join(' ')).toLowerCase().includes(f.toLowerCase()));if(f&&!caps.length)return'';return `<div class="card"><h3>${m.titulo}</h3><p>${m.resumo}</p><ul>${caps.map(c=>`<li><b>${c[0]}</b> — ${c[1]}</li>`).join('')}</ul><a href="${m.url}" target="_blank" rel="noopener">Abrir PDF original ↗</a></div>`}).join('')||'<p>Nada encontrado.</p>'}
 $('busca').oninput=e=>render(e.target.value);render();
