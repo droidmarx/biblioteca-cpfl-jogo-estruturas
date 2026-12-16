@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Biblioteca CPFL e Jogo de Estruturas — SENAI</title><link rel="stylesheet" href="css/style.css"></head>
+<body>
+<div id="intro"><svg class="intro-arte" viewBox="0 0 400 220" aria-hidden="true"><rect x="192" y="55" width="16" height="165" fill="#64748b"/><rect x="70" y="70" width="260" height="12" fill="#92400e"/><path d="M0 62 Q200 95 400 62" stroke="#facc15" fill="none" stroke-width="2"/><path d="M0 82 Q200 112 400 82" stroke="#38bdf8" fill="none"/><g fill="#fde047"><path d="M105 20 L88 62 L104 62 L84 105 L126 52 L108 52 L124 20Z"/><path d="M305 12 L292 46 L305 46 L288 82 L322 38 L307 38 L320 12Z" opacity=".85"/></g><g stroke="#fef08a" stroke-width="2"><path d="M150 130 l18 14 l-14 4 l20 18" fill="none"/><path d="M255 125 l-16 16 l14 3 l-18 20" fill="none"/></g></svg><div class="senai">SENAI</div><h1>Biblioteca CPFL<br>e Jogo de Estruturas</h1><p>Created by <strong>Guilherme Ortiz</strong> · <strong>TURMA 2026</strong></p><div class="bar"><i></i></div></div>
+<header><strong>⚡ Biblioteca CPFL</strong><nav><a href="#biblioteca">Biblioteca</a><a href="#perguntar">Perguntar</a><a href="#jogo">Jogo</a></nav></header>
+<main>
+<section id="biblioteca"><h2>📚 Biblioteca de manuais</h2><input id="busca" placeholder="Buscar manual ou capítulo… (ex.: GLV, B3, religação)"><div id="lista"></div></section>
+<section id="perguntar"><h2>❓ Pergunte à biblioteca</h2><input id="pergunta" placeholder="Ex.: qual a ordem de abertura com distâncias iguais?"><button onclick="perguntar()">Perguntar</button><div id="resposta"></div></section>
+<section id="jogo"><h2>🎮 Jogo de treinamento</h2>
+<div class="tabs"><button onclick="modo('chaves')">Abertura de chaves</button><button onclick="modo('trafo')">Troca de transformador</button><button onclick="modo('estruturas')">Reconhecer estruturas</button></div>
+<p>Pontos: <b id="pontos">0</b></p><div id="palco"></div><div id="feedback"></div></section>
+</main>
+<footer>Created by Guilherme Ortiz · Turma 2026 · SENAI — material de estudo; em campo, siga sempre o manual oficial vigente.</footer>
+<script src="dados/manuais.js"></script><script src="js/app.js"></script>
+</body></html>

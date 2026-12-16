@@ -1,0 +1,14 @@
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:#0f172a;color:#e2e8f0}
+#intro{position:fixed;inset:0;background:radial-gradient(circle at 50% 30%,#1e3a8a,#020617 72%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:9;transition:opacity .7s}
+.senai{font-size:64px;font-weight:900;letter-spacing:6px;color:#fff;border:4px solid #facc15;padding:8px 26px;border-radius:14px;animation:zoom 1.2s}
+@keyframes zoom{from{transform:scale(.6);opacity:0}}
+.bar{width:220px;height:6px;background:#334155;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#facc15;animation:load 2.6s forwards}@keyframes load{to{width:100%}}
+header{position:sticky;top:0;background:#111827;padding:12px 16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+a{color:#facc15}main{max-width:960px;margin:auto;padding:16px}section{background:#1e293b;border-radius:16px;padding:18px;margin:16px 0}
+input{width:100%;padding:12px;border-radius:10px;border:1px solid #475569;background:#0f172a;color:#fff;margin:8px 0}
+button{background:#facc15;color:#111;border:0;padding:11px 16px;border-radius:10px;font-weight:700;cursor:pointer;margin:4px}
+.card{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px;margin:10px 0}
+#palco{background:linear-gradient(#bae6fd,#e0f2fe);border-radius:14px;padding:10px;color:#111;min-height:300px}
+footer{text-align:center;padding:20px;color:#94a3b8}
+
+.intro-arte{width:min(420px,88vw);filter:drop-shadow(0 0 18px #facc1588);animation:zoom 1.2s}
