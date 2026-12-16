@@ -1,54 +1,160 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Biblioteca CPFL e Jogo de Estruturas — SENAI</title><link rel="stylesheet" href="css/style.css"></head>
-<body>
-<div id="intro">
-<div class="intro-topo"><div class="senai">SENAI</div><div><h1>Biblioteca CPFL e Jogo de Estruturas</h1><p>Created by <strong>Guilherme Ortiz</strong> · <strong>TURMA 2026</strong></p></div></div>
-<svg class="intro-cena" viewBox="0 0 800 420" role="img" aria-label="Técnico com EPI fechando uma chave fusível no poste com vara de manobra e acendendo as luzes da cidade">
-<circle cx="105" cy="62" r="26" fill="#e2e8f0" opacity=".9"/><g fill="#fff"><circle cx="180" cy="45" r="2"/><circle cx="300" cy="70" r="2"/><circle cx="700" cy="40" r="2"/><circle cx="755" cy="95" r="2"/></g>
-<rect x="10" y="270" width="90" height="150" fill="#0b1226"/><rect class="janela" style="--d:0.00s" x="20" y="284" width="11" height="15" rx="2"/><rect class="janela" style="--d:0.83s" x="42" y="284" width="11" height="15" rx="2"/><rect class="janela" style="--d:0.00s" x="64" y="284" width="11" height="15" rx="2"/><rect class="janela" style="--d:0.83s" x="86" y="284" width="11" height="15" rx="2"/><rect class="janela" style="--d:0.50s" x="20" y="314" width="11" height="15" rx="2"/><rect class="janela" style="--d:1.33s" x="42" y="314" width="11" height="15" rx="2"/><rect class="janela" style="--d:0.50s" x="64" y="314" width="11" height="15" rx="2"/><rect class="janela" style="--d:1.33s" x="86" y="314" width="11" height="15" rx="2"/><rect class="janela" style="--d:1.00s" x="20" y="344" width="11" height="15" rx="2"/><rect class="janela" style="--d:0.17s" x="42" y="344" width="11" height="15" rx="2"/><rect class="janela" style="--d:1.00s" x="64" y="344" width="11" height="15" rx="2"/><rect class="janela" style="--d:0.17s" x="86" y="344" width="11" height="15" rx="2"/><rect class="janela" style="--d:1.50s" x="20" y="374" width="11" height="15" rx="2"/><rect class="janela" style="--d:0.67s" x="42" y="374" width="11" height="15" rx="2"/><rect class="janela" style="--d:1.50s" x="64" y="374" width="11" height="15" rx="2"/><rect class="janela" style="--d:0.67s" x="86" y="374" width="11" height="15" rx="2"/><rect class="janela" style="--d:0.33s" x="20" y="404" width="11" height="15" rx="2"/><rect class="janela" style="--d:1.17s" x="42" y="404" width="11" height="15" rx="2"/><rect class="janela" style="--d:0.33s" x="64" y="404" width="11" height="15" rx="2"/><rect class="janela" style="--d:1.17s" x="86" y="404" width="11" height="15" rx="2"/><rect x="105" y="240" width="70" height="180" fill="#0b1226"/><rect class="janela" style="--d:1.17s" x="115" y="254" width="11" height="15" rx="2"/><rect class="janela" style="--d:0.33s" x="137" y="254" width="11" height="15" rx="2"/><rect class="janela" style="--d:1.17s" x="159" y="254" width="11" height="15" rx="2"/><rect class="janela" style="--d:0.00s" x="115" y="284" width="11" height="15" rx="2"/><rect class="janela" style="--d:0.83s" x="137" y="284" width="11" height="15" rx="2"/><rect class="janela" style="--d:0.00s" x="159" y="284" width="11" height="15" rx="2"/><rect class="janela" style="--d:0.50s" x="115" y="314" width="11" height="15" rx="2"/><rect class="janela" style="--d:1.33s" x="137" y="314" width="11" height="15" rx="2"/><rect class="janela" style="--d:0.50s" x="159" y="314" width="11" height="15" rx="2"/><rect class="janela" style="--d:1.00s" x="115" y="344" width="11" height="15" rx="2"/><rect class="janela" style="--d:0.17s" x="137" y="344" width="11" height="15" rx="2"/><rect class="janela" style="--d:1.00s" x="159" y="344" width="11" height="15" rx="2"/><rect class="janela" style="--d:1.50s" x="115" y="374" width="11" height="15" rx="2"/><rect class="janela" style="--d:0.67s" x="137" y="374" width="11" height="15" rx="2"/><rect class="janela" style="--d:1.50s" x="159" y="374" width="11" height="15" rx="2"/><rect class="janela" style="--d:0.33s" x="115" y="404" width="11" height="15" rx="2"/><rect class="janela" style="--d:1.17s" x="137" y="404" width="11" height="15" rx="2"/><rect class="janela" style="--d:0.33s" x="159" y="404" width="11" height="15" rx="2"/><rect x="180" y="285" width="95" height="135" fill="#0b1226"/><rect class="janela" style="--d:0.67s" x="190" y="299" width="11" height="15" rx="2"/><rect class="janela" style="--d:1.50s" x="212" y="299" width="11" height="15" rx="2"/><rect class="janela" style="--d:0.67s" x="234" y="299" width="11" height="15" rx="2"/><rect class="janela" style="--d:1.50s" x="256" y="299" width="11" height="15" rx="2"/><rect class="janela" style="--d:1.17s" x="190" y="329" width="11" height="15" rx="2"/><rect class="janela" style="--d:0.33s" x="212" y="329" width="11" height="15" rx="2"/><rect class="janela" style="--d:1.17s" x="234" y="329" width="11" height="15" rx="2"/><rect class="janela" style="--d:0.33s" x="256" y="329" width="11" height="15" rx="2"/><rect class="janela" style="--d:0.00s" x="190" y="359" width="11" height="15" rx="2"/><rect class="janela" style="--d:0.83s" x="212" y="359" width="11" height="15" rx="2"/><rect class="janela" style="--d:0.00s" x="234" y="359" width="11" height="15" rx="2"/><rect class="janela" style="--d:0.83s" x="256" y="359" width="11" height="15" rx="2"/><rect class="janela" style="--d:0.50s" x="190" y="389" width="11" height="15" rx="2"/><rect class="janela" style="--d:1.33s" x="212" y="389" width="11" height="15" rx="2"/><rect class="janela" style="--d:0.50s" x="234" y="389" width="11" height="15" rx="2"/><rect class="janela" style="--d:1.33s" x="256" y="389" width="11" height="15" rx="2"/><rect x="650" y="255" width="65" height="165" fill="#0b1226"/><rect class="janela" style="--d:0.17s" x="660" y="269" width="11" height="15" rx="2"/><rect class="janela" style="--d:1.00s" x="682" y="269" width="11" height="15" rx="2"/><rect class="janela" style="--d:0.67s" x="660" y="299" width="11" height="15" rx="2"/><rect class="janela" style="--d:1.50s" x="682" y="299" width="11" height="15" rx="2"/><rect class="janela" style="--d:1.17s" x="660" y="329" width="11" height="15" rx="2"/><rect class="janela" style="--d:0.33s" x="682" y="329" width="11" height="15" rx="2"/><rect class="janela" style="--d:0.00s" x="660" y="359" width="11" height="15" rx="2"/><rect class="janela" style="--d:0.83s" x="682" y="359" width="11" height="15" rx="2"/><rect class="janela" style="--d:0.50s" x="660" y="389" width="11" height="15" rx="2"/><rect class="janela" style="--d:1.33s" x="682" y="389" width="11" height="15" rx="2"/><rect x="720" y="285" width="75" height="135" fill="#0b1226"/><rect class="janela" style="--d:1.33s" x="730" y="299" width="11" height="15" rx="2"/><rect class="janela" style="--d:0.50s" x="752" y="299" width="11" height="15" rx="2"/><rect class="janela" style="--d:1.33s" x="774" y="299" width="11" height="15" rx="2"/><rect class="janela" style="--d:0.17s" x="730" y="329" width="11" height="15" rx="2"/><rect class="janela" style="--d:1.00s" x="752" y="329" width="11" height="15" rx="2"/><rect class="janela" style="--d:0.17s" x="774" y="329" width="11" height="15" rx="2"/><rect class="janela" style="--d:0.67s" x="730" y="359" width="11" height="15" rx="2"/><rect class="janela" style="--d:1.50s" x="752" y="359" width="11" height="15" rx="2"/><rect class="janela" style="--d:0.67s" x="774" y="359" width="11" height="15" rx="2"/><rect class="janela" style="--d:1.17s" x="730" y="389" width="11" height="15" rx="2"/><rect class="janela" style="--d:0.33s" x="752" y="389" width="11" height="15" rx="2"/><rect class="janela" style="--d:1.17s" x="774" y="389" width="11" height="15" rx="2"/><rect x="280" y="300" width="60" height="120" fill="#0b1226"/><rect class="janela" style="--d:0.83s" x="290" y="314" width="11" height="15" rx="2"/><rect class="janela" style="--d:0.00s" x="312" y="314" width="11" height="15" rx="2"/><rect class="janela" style="--d:1.33s" x="290" y="344" width="11" height="15" rx="2"/><rect class="janela" style="--d:0.50s" x="312" y="344" width="11" height="15" rx="2"/><rect class="janela" style="--d:0.17s" x="290" y="374" width="11" height="15" rx="2"/><rect class="janela" style="--d:1.00s" x="312" y="374" width="11" height="15" rx="2"/><rect class="janela" style="--d:0.67s" x="290" y="404" width="11" height="15" rx="2"/><rect class="janela" style="--d:1.50s" x="312" y="404" width="11" height="15" rx="2"/>
-<g class="lampada"><circle cx="82" cy="330" r="34" fill="#facc15" opacity=".18"/><circle cx="82" cy="330" r="8" fill="#fde047"/></g>
-<g class="lampada" style="--d:.35s"><circle cx="712" cy="322" r="34" fill="#facc15" opacity=".18"/><circle cx="712" cy="322" r="8" fill="#fde047"/></g>
-<rect x="78" y="330" width="7" height="90" fill="#334155"/><rect x="708" y="322" width="7" height="98" fill="#334155"/>
-<rect y="408" width="800" height="12" fill="#111827"/>
-<!-- poste e cruzeta -->
-<rect x="548" y="48" width="24" height="368" fill="#94a3b8" stroke="#475569"/><rect x="430" y="86" width="270" height="15" fill="#92400e" stroke="#451a03"/>
-<line x1="560" y1="150" x2="455" y2="101" stroke="#334155" stroke-width="6"/><line x1="560" y1="150" x2="675" y2="101" stroke="#334155" stroke-width="6"/>
-<path d="M0 78 Q400 118 800 72" stroke="#facc15" fill="none" stroke-width="2.5"/><path d="M0 100 Q400 138 800 96" stroke="#38bdf8" fill="none" stroke-width="2"/>
-<g fill="#7c2d12"><ellipse cx="480" cy="76" rx="12" ry="8"/><ellipse cx="560" cy="70" rx="12" ry="8"/><ellipse cx="640" cy="76" rx="12" ry="8"/></g>
-<!-- chaves fusível já fechadas -->
-<g stroke="#d97706" stroke-width="10" stroke-linecap="round"><line x1="480" y1="118" x2="480" y2="190"/><line x1="545" y1="118" x2="545" y2="190"/></g>
-<g fill="#fbbf24"><circle cx="480" cy="112" r="7"/><circle cx="480" cy="196" r="7"/><circle cx="545" cy="112" r="7"/><circle cx="545" cy="196" r="7"/></g>
-<!-- chave fusível que fecha -->
-<line x1="610" y1="101" x2="610" y2="122" stroke="#e2e8f0" stroke-width="4"/><circle cx="610" cy="126" r="8" fill="#fbbf24"/>
-<g class="cartucho"><rect x="601" y="126" width="18" height="76" rx="8" fill="#b45309" stroke="#fbbf24" stroke-width="2"/><rect x="598" y="120" width="24" height="13" rx="4" fill="#e5e7eb"/><circle cx="610" cy="150" r="7" fill="none" stroke="#fde047" stroke-width="3"/></g>
-<circle cx="610" cy="205" r="8" fill="#fbbf24"/><line x1="610" y1="205" x2="610" y2="245" stroke="#e2e8f0" stroke-width="4"/>
-<g class="faisca" stroke="#fef08a" stroke-width="3" stroke-linecap="round"><path d="M610 118 l-22 -18 M610 118 l4 -28 M610 118 l24 -16 M610 118 l-30 4 M610 118 l30 2"/></g>
-<circle class="brilho" cx="610" cy="126" r="42" fill="#facc15" opacity="0"/>
-<!-- técnico com EPI -->
-<g class="tecnico">
-<path d="M398 332 L382 406 M424 332 L442 406" stroke="#1e3a8a" stroke-width="19" stroke-linecap="round"/>
-<path d="M368 410 h34 M430 410 h36" stroke="#111827" stroke-width="10" stroke-linecap="round"/>
-<path d="M382 252 h58 l8 88 h-74 Z" fill="#f97316"/><path d="M380 282 h66 M378 312 h70" stroke="#fde047" stroke-width="9"/>
-<circle cx="411" cy="222" r="25" fill="#f2c29b"/>
-<path d="M382 218 a29 29 0 0 1 58 0 Z" fill="#facc15"/><rect x="376" y="214" width="72" height="9" rx="4" fill="#eab308"/>
-<path d="M398 266 L452 300" stroke="#f97316" stroke-width="17" stroke-linecap="round"/><circle cx="456" cy="302" r="11" fill="#fef3c7"/>
-</g>
-<!-- vara de manobra -->
-<g class="vara"><line x1="448" y1="306" x2="664" y2="154" stroke="#fde68a" stroke-width="8" stroke-linecap="round"/><circle cx="668" cy="151" r="10" fill="none" stroke="#e5e7eb" stroke-width="4"/></g>
-</svg>
-<p class="intro-legenda">Fechando a chave fusível… ⚡ a cidade acende!</p>
-<div class="bar"><i></i></div>
-<button id="pular-intro" type="button">Pular introdução ⏭</button>
-</div>
-<header><strong>⚡ Biblioteca CPFL</strong><nav><a href="#biblioteca">Biblioteca</a><a href="#perguntar">Perguntar</a><a href="#jogo">Jogo</a></nav></header>
-<main>
-<section id="biblioteca"><h2>📚 Biblioteca de manuais</h2><input id="busca" placeholder="Buscar manual ou capítulo… (ex.: GLV, B3, religação)"><div id="lista"></div></section>
-<section id="perguntar"><h2>❓ Pergunte à biblioteca</h2><input id="pergunta" placeholder="Ex.: qual a ordem de abertura com distâncias iguais?"><button onclick="perguntar()">Perguntar</button><div id="resposta"></div></section>
-<section id="jogo"><h2>🎮 Jogo de treinamento</h2>
-<div class="tabs"><button onclick="modo('chaves')">Abertura de chaves</button><button onclick="modo('trafo')">Troca de transformador</button><button onclick="modo('estruturas')">Reconhecer estruturas</button></div>
-<p>Pontos: <b id="pontos">0</b></p><div id="palco"></div><div id="feedback"></div></section>
-</main>
-<footer>Created by Guilherme Ortiz · Turma 2026 · SENAI — material de estudo; em campo, siga sempre o manual oficial vigente.</footer>
-<script src="dados/manuais.js"></script><script src="js/app.js"></script>
-</body></html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Biblioteca CPFL e Jogo de Estruturas — SENAI</title>
+  <meta name="description" content="Biblioteca dos manuais CPFL com busca por capítulos, perguntas com fontes citadas e jogo de treinamento de chaves, transformadores e estruturas. Created by Guilherme Ortiz · Turma 2026 · SENAI.">
+  <meta name="theme-color" content="#071026">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="intro-ativa">
+
+  <!-- ===================== INTRO ===================== -->
+  <div id="intro" role="dialog" aria-modal="true" aria-label="Abertura da Biblioteca CPFL e Jogo de Estruturas">
+    <!-- Condutores decorativos no topo -->
+    <svg class="intro-condutores" viewBox="0 0 1200 140" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path class="condutor condutor-ambar" d="M-20 26 Q 300 96 620 40 T 1220 30" fill="none"/>
+      <path class="condutor condutor-azul" d="M-20 52 Q 320 122 640 66 T 1220 56" fill="none"/>
+      <path class="condutor condutor-fina" d="M-20 78 Q 340 140 660 92 T 1220 82" fill="none"/>
+      <circle class="intro-faisca-ponto" cx="300" cy="66" r="3.5"/>
+      <circle class="intro-faisca-ponto ponto-2" cx="640" cy="58" r="3"/>
+      <circle class="intro-faisca-ponto ponto-3" cx="940" cy="44" r="3.5"/>
+    </svg>
+
+    <div class="intro-conteudo">
+      <!-- Selo SENAI desenhado em texto/SVG (sem imagem externa) -->
+      <div class="intro-selo-senai" role="img" aria-label="SENAI">
+        <svg class="senai-barras" viewBox="0 0 34 40" aria-hidden="true" focusable="false">
+          <path d="M4 38 L14 2 h7 L11 38 Z" fill="#f26522"/>
+          <path d="M17 38 L27 2 h7 L24 38 Z" fill="#005ca9"/>
+        </svg>
+        <span class="senai-texto">SENAI</span>
+      </div>
+
+      <h1 class="intro-titulo">Biblioteca CPFL<br>e Jogo de Estruturas</h1>
+      <p class="intro-credito">created by Guilherme Ortiz</p>
+      <p class="intro-turma"><span class="selo-turma">TURMA 2026</span></p>
+
+      <!-- Cena animada injetada pelo JS (SVG aleatório) -->
+      <div id="intro-cena" role="img" aria-label="Animação de abertura da rede elétrica"></div>
+
+      <p id="intro-legenda" aria-live="polite"></p>
+
+      <div class="intro-barra" role="progressbar" aria-label="Progresso da abertura" aria-valuemin="0" aria-valuemax="100">
+        <div id="intro-progresso"></div>
+      </div>
+
+      <div class="intro-acoes">
+        <button id="intro-entrar" type="button">Entrar</button>
+        <button id="intro-pular" type="button">Pular</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== TOPO ===================== -->
+  <header class="topo">
+    <div class="topo-marca">
+      <span class="marca-icone" aria-hidden="true">⚡</span>
+      <div class="marca-textos">
+        <p class="marca-titulo">Biblioteca CPFL e Jogo de Estruturas</p>
+        <p class="marca-subtitulo">SENAI · Guilherme Ortiz · Turma 2026</p>
+      </div>
+    </div>
+
+    <nav class="abas" aria-label="Seções principais">
+      <button class="aba ativa" type="button" data-aba="biblioteca">📚 Biblioteca</button>
+      <button class="aba" type="button" data-aba="perguntar">❓ Perguntar</button>
+      <button class="aba" type="button" data-aba="jogo">🎮 Jogo</button>
+    </nav>
+
+    <div id="placar-topo" aria-live="polite" title="Seus pontos no jogo">🏆 0 pontos</div>
+  </header>
+
+  <!-- ===================== CONTEÚDO ===================== -->
+  <main class="conteudo">
+
+    <!-- Biblioteca -->
+    <section class="painel ativa" id="aba-biblioteca" aria-labelledby="titulo-biblioteca">
+      <div class="painel-cabecalho">
+        <h2 id="titulo-biblioteca">📚 Biblioteca de manuais</h2>
+        <p>Busque nos manuais CPFL por tema, capítulo ou palavra-chave — ex.: GLV, religação, estrutura B3, manobra de chaves.</p>
+      </div>
+
+      <label class="rotulo" for="busca">Buscar manual ou capítulo</label>
+      <input id="busca" type="search" placeholder="Buscar manual ou capítulo… (ex.: GLV, B3, religação)" autocomplete="off">
+
+      <div id="filtros-manuais" aria-label="Filtrar por manual"></div>
+
+      <p id="resumo-biblioteca" aria-live="polite"></p>
+
+      <div id="lista-manuais"></div>
+    </section>
+
+    <!-- Perguntar -->
+    <section class="painel" id="aba-perguntar" aria-labelledby="titulo-perguntar">
+      <div class="painel-cabecalho">
+        <h2 id="titulo-perguntar">❓ Pergunte à biblioteca</h2>
+        <p>Faça uma pergunta e receba a resposta com a fonte citada: manual, capítulo e seção de onde ela saiu.</p>
+      </div>
+
+      <div id="perguntas-sugeridas" aria-label="Perguntas sugeridas"></div>
+
+      <label class="rotulo" for="pergunta">Sua pergunta</label>
+      <textarea id="pergunta" rows="3" placeholder="Ex.: qual a ordem de abertura de chaves com distâncias iguais?"></textarea>
+      <button id="btn-perguntar" type="button">Perguntar ⚡</button>
+
+      <div id="resposta" aria-live="polite"></div>
+
+      <h3 class="subtitulo-secao">Histórico de perguntas</h3>
+      <div id="historico-perguntas"></div>
+    </section>
+
+    <!-- Jogo -->
+    <section class="painel" id="aba-jogo" aria-labelledby="titulo-jogo">
+      <div class="painel-cabecalho">
+        <h2 id="titulo-jogo">🎮 Jogo de treinamento</h2>
+        <p>Treine abertura e fechamento de chaves, troca de transformador e reconhecimento de estruturas N, M, B, T e U.</p>
+      </div>
+
+      <div class="jogo-placar">
+        <div class="placar-item">
+          <span class="placar-rotulo">Pontos</span>
+          <strong id="placar">0</strong>
+        </div>
+        <div class="placar-item">
+          <span class="placar-rotulo">Sequência 🔥</span>
+          <strong id="sequencia">0</strong>
+        </div>
+      </div>
+
+      <div class="modos-jogo" aria-label="Modos de jogo">
+        <button class="modo-jogo ativa" type="button" data-modo="chaves">🔌 Abertura de chaves</button>
+        <button class="modo-jogo" type="button" data-modo="trafo">⚙️ Troca de transformador</button>
+        <button class="modo-jogo" type="button" data-modo="estruturas">🏗️ Reconhecer estruturas</button>
+      </div>
+
+      <div id="jogo-controles"></div>
+
+      <div id="palco"></div>
+
+      <div id="feedback" aria-live="polite"></div>
+
+      <button id="btn-reiniciar-jogo" type="button">↺ Reiniciar jogo</button>
+
+      <h3 class="subtitulo-secao">Histórico do jogo</h3>
+      <div id="historico-jogo"></div>
+    </section>
+
+  </main>
+
+  <!-- ===================== RODAPÉ ===================== -->
+  <footer class="rodape">
+    <p class="rodape-creditos">⚡ Biblioteca CPFL e Jogo de Estruturas — created by Guilherme Ortiz · Turma 2026 · SENAI</p>
+    <p class="rodape-aviso">⚠️ Material de estudo e treinamento. Não substitui os manuais oficiais vigentes nem as normas de segurança (NR-10). Em campo, siga sempre o procedimento oficial, use os EPIs e EPCs e só execute manobras com autorização.</p>
+  </footer>
+
+  <script src="dados/manuais.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
