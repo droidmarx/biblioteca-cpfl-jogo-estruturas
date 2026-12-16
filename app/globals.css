@@ -1649,3 +1649,17 @@ textarea {
 
 @keyframes introLoad{from{width:0%}to{width:100%}}
 #intro-progresso{height:100%;background:linear-gradient(90deg,#38bdf8,#facc15);border-radius:99px}
+
+/* Padrão visual da página Muse (print do Guilherme) */
+.familia-cabecalho{background:rgba(19,34,72,.55);border:1px solid var(--borda);border-radius:14px;padding:14px 16px;margin:18px 0 12px;font-size:17px;color:var(--texto)}
+.familia-letra{color:var(--ambar);font-weight:800}
+.galeria-estruturas{grid-template-columns:1fr 1fr;gap:12px;margin-top:0}
+.estrutura-card{background:#0d1b38;border:1px solid var(--borda);border-radius:16px;padding:0;overflow:hidden;text-align:left;color:var(--texto)}
+.estrutura-card:hover{transform:none;box-shadow:none;border-color:var(--borda)}
+.estrutura-card svg{max-height:none;border-radius:14px 14px 0 0}
+.estrutura-card figcaption{padding:10px 14px 14px}
+.estrutura-codigo{font-size:26px;font-weight:800;color:#fff}
+.legada{color:#ef4444;font-size:17px;font-weight:600}
+.estrutura-desc{display:block;color:var(--texto-suave);font-size:16px;margin-top:4px;line-height:1.35}
+.aba.ativa{background:linear-gradient(180deg,#f7b731,#f59e0b);color:#1a1205;border-color:transparent}
+@media(max-width:420px){.estrutura-codigo{font-size:22px}.estrutura-desc{font-size:14px}}

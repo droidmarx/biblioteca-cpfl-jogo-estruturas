@@ -6,7 +6,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { MANUAIS, PERGUNTAS } from "../dados/manuais";
 import {
   INTROS, MODELOS_CHAVE, PASSOS_CHAVE, PASSOS_TRAFO, ESTRUTURAS, FAMILIAS, TIPOS,
-  desenhoChave, posteSVG, svgChavePasso, svgEstrutura, svgTrafo,
+  desenhoChave, posteSVG, svgChavePasso, svgEstrutura, svgTrafo, LEGADAS,
 } from "../lib/desenhos";
 
 const norm = (s = "") => s.toString().normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -43,8 +43,8 @@ export default function Biblioteca() {
     clearTimeout(timerIntro.current); setIntroSaindo(true);
     setTimeout(() => setIntro(null), 750);
   }
-  function pontuar(ok: boolean, texto: string) {
-    const pts = ok ? 100 : -30;
+  function pontuar(ok: boolean, texto: string, ptsExplicito?: number) {
+    const pts = ptsExplicito ?? (ok ? 100 : -30);
     setPontos(p => { const v = Math.max(0, p + pts); localStorage.setItem("cpfl-pontos", String(v)); return v; });
     setSequencia(s => { const v = ok ? s + 1 : 0; localStorage.setItem("cpfl-sequencia", String(v)); return v; });
     setHistoricoJogo(h => { const v = [{ ok, texto, pts }, ...h].slice(0, 30); localStorage.setItem("cpfl-historico-jogo", JSON.stringify(v)); return v; });
@@ -96,8 +96,8 @@ export default function Biblioteca() {
   const [quiz, setQuiz] = useState<any>(null);
   const modeloAtual: any = MODELOS_CHAVE.find((x: any) => x.id === modelo);
   const ordem = useMemo(() => {
-    const abertura = distancias === "iguais" ? [0, 1, 2] : [0, 2, 1];
-    return operacao === "abrir" ? abertura : [...abertura].reverse();
+    if (operacao === "abrir") return distancias === "iguais" ? [0, 1, 2] : [2, 0, 1];
+    return distancias === "iguais" ? [2, 1, 0] : [1, 0, 2];
   }, [distancias, operacao]);
   const passosAtuais: string[] = modo === "trafo" ? PASSOS_TRAFO : ((PASSOS_CHAVE as any)[modelo] || []);
 
@@ -138,12 +138,12 @@ export default function Biblioteca() {
     if (passo >= 3) return;
     if (i === ordem[passo]) {
       const novas = [...abertas]; novas[i] = operacao === "abrir"; setAbertas(novas);
-      const p = passo + 1; setPasso(p); pontuar(true, `${operacao} chave ${nomes[i]}`);
+      const p = passo + 1; setPasso(p); pontuar(true, `${operacao} chave ${nomes[i]}`, erradas.length ? 40 : 100); setErradas([]);
       setFeedback(p === 3
         ? { html: `✅ Manobra completa! Ordem: ${ordem.map(j => nomes[j]).join(" → ")} (seção 7.1.1).`, ok: true }
         : { html: "✅ Certa! Qual é a próxima?", ok: true });
     } else {
-      pontuar(false, "Chave fora de ordem");
+      setErradas(e => [...e, String(i)]); pontuar(false, "Chave fora de ordem");
       setFeedback({ html: distancias === "iguais"
         ? "❌ Fora de ordem. Distâncias iguais, ao abrir: primeiro a mais distante do poste, depois a do meio, por último a mais perto (7.1.1). Ao fechar, ordem inversa."
         : "❌ Fora de ordem. Distâncias diferentes, ao abrir: primeiro a mais próxima da chave do meio, depois a mais distante da do meio, por último a do meio (7.1.1). Ao fechar, ordem inversa.", ok: false });
@@ -151,7 +151,7 @@ export default function Biblioteca() {
   }
   function escolherPasso(texto: string) {
     if (texto === passosAtuais[passo]) {
-      pontuar(true, "Passo: " + texto);
+      pontuar(true, "Passo: " + texto, erradas.length ? 40 : 100);
       const p = passo + 1; setPasso(p); setErradas([]);
       if (p >= passosAtuais.length) { setOpcoesPasso([]); setFeedback({ html: modo === "trafo" ? "✅ Transformador trocado e rede reenergizada, na sequência do manual!" : "✅ Manobra completa, na sequência segura do manual!", ok: true }); }
       else { prepararOpcoes(p, passosAtuais); setFeedback({ html: "✅ Passo certo! E agora?", ok: true }); }
@@ -165,7 +165,7 @@ export default function Biblioteca() {
   function responderEstrutura(o: string) {
     if (!quiz) return;
     if (o === quiz.resposta) {
-      pontuar(true, "Estrutura " + o);
+      pontuar(true, "Estrutura " + o, erradas.length ? 40 : 100);
       setFeedback({ html: `✅ É a <b>${o}</b> — ${(FAMILIAS as any)[quiz.fam]} · ${(TIPOS as any)[quiz.tipo]} (manual 92473, seção 6.5).`, ok: true });
       setTimeout(novoQuiz, 1400);
     } else {
@@ -176,9 +176,10 @@ export default function Biblioteca() {
   const svgChaves = () => {
     const xs = distancias === "iguais" ? [78, 178, 278] : [56, 146, 282];
     const rotulos = ["longe do poste", "meio", "perto do poste"];
-    return `<svg viewBox="0 0 400 372" width="100%"><rect width="400" height="372" fill="#e0f2fe"/>
-    <rect y="336" width="400" height="36" fill="#86efac"/>${posteSVG(344)}
-    <rect x="34" y="96" width="330" height="15" fill="#92400e" stroke="#451a03"/>
+    return `<svg viewBox="0 0 400 372" width="100%"><rect width="400" height="372" rx="14" fill="#f7f7f5"/>
+    <rect y="336" width="400" height="36" fill="#e5e7eb"/>${posteSVG(344,58,340)}
+    <rect x="34" y="96" width="330" height="11" fill="#8a9478" stroke="#5f6b52"/>
+    <text x="10" y="18" font-size="9" letter-spacing="1" fill="#8a939c">VISTA FRONTAL</text>
     <line x1="344" y1="154" x2="60" y2="111" stroke="#374151" stroke-width="5"/>
     <path d="M0 66 H400" stroke="#111827" stroke-width="2.5"/>
     ${xs.map((x, i) => `<g class="clicavel" data-chave="${i}"><rect x="${x - 34}" y="44" width="76" height="212" fill="transparent"/>${desenhoChave(modelo, x, abertas[i])}
@@ -318,14 +319,23 @@ export default function Biblioteca() {
             {modo === "estruturas" && subEstruturas === "galeria" && <>
               <h3>Galeria de estruturas básicas (manual 92473 · 6.5)</h3>
               <p>Vista frontal + vista de cima, com cotas. 1 tangente · 2 ângulo · 3 encabeçamento simples · 4 duplo.</p>
-              <div className="galeria-estruturas">
-                {ESTRUTURAS.map(([f, t]: any) => (
-                  <figure key={f + t} className="estrutura-card">
-                    <Svg html={svgEstrutura(f, t, true)} />
-                    <figcaption><b>{f}{t}</b> — {(FAMILIAS as any)[f]} · {(TIPOS as any)[t]}</figcaption>
-                  </figure>
-                ))}
-              </div>
+              {["N","M","B","T","U","TE"].map(fam => (
+                <div key={fam}>
+                  <div className="familia-cabecalho"><span className="familia-letra">{fam}</span> — {(FAMILIAS as any)[fam]}</div>
+                  <div className="galeria-estruturas">
+                    {ESTRUTURAS.filter(([f]: any) => f === fam).map(([f, t]: any) => (
+                      <figure key={f + t} className="estrutura-card">
+                        <Svg html={svgEstrutura(f, t, true)} />
+                        <figcaption>
+                          <span className="estrutura-codigo">{f}{t}</span>
+                          {LEGADAS.has(f + t) && <span className="legada"> legada</span>}
+                          <span className="estrutura-desc">{(TIPOS as any)[t]}</span>
+                        </figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                </div>
+              ))}
             </>}
             {modo === "estruturas" && subEstruturas === "quiz" && quiz && <>
               <h3>Que estrutura é esta?</h3>

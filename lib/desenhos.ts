@@ -80,78 +80,92 @@ export const INTROS=[
 {id:"inspecao",legenda:"Inspeção com termovisor e GLV… ponto quente localizado! 🔍",svg:()=>cenaBase(cidadeSVG("acende")+posteCenaSVG(chaveFusivelCena("")+`<circle cx="610" cy="150" r="26" fill="#ef4444" opacity=".55"/><circle cx="610" cy="150" r="12" fill="#f97316"/>`)+`<path class="feixe" d="M452 286 L586 128 L640 176 Z" fill="#38bdf8" opacity="0"/><rect x="420" y="272" width="42" height="30" rx="6" fill="#111827" stroke="#38bdf8" stroke-width="3"/>`+tecnicoSVG(392,254,.95,"aponta"),"Inspeção com termovisor")}
 ];
 
-export const posteSVG=(x,yTopo=64,yBase=338)=>`<rect x="${x-10}" y="${yTopo}" width="20" height="${yBase-yTopo}" fill="#9ca3af" stroke="#4b5563"/>
-<rect x="${x-15}" y="${yBase-8}" width="30" height="12" fill="#6b7280"/>
-<text x="${x}" y="${yBase+18}" text-anchor="middle" font-size="10" fill="#475569">poste</text>`;
-export const isolPinoSVG=(x,y)=>`<rect x="${x-3}" y="${y-16}" width="6" height="16" fill="#374151"/>
-<ellipse cx="${x}" cy="${y-21}" rx="12" ry="7" fill="#7c2d12"/><ellipse cx="${x}" cy="${y-29}" rx="9" ry="6" fill="#9a3412"/>
-<ellipse cx="${x}" cy="${y-36}" rx="6" ry="5" fill="#b45309"/>`;
-export const ancoraSVG=(x,y,dir=1)=>`<g>${[0,1,2,3].map(i=>`<ellipse cx="${x+dir*i*14}" cy="${y}" rx="8" ry="11" fill="#065f46" stroke="#022c22"/>`).join("")}</g>`;
-export const neutroSVG=x=>`<circle cx="${x}" cy="196" r="11" fill="none" stroke="#374151" stroke-width="4"/>
-<path d="M0 196 H${x-11} M${x+11} 196 H400" stroke="#6b7280" stroke-width="2.5"/>
-<text x="${x+16}" y="200" font-size="10" fill="#475569">neutro (roldana)</text>`;
+
+export const posteSVG=(x,yTopo=64,yBase=338)=>`<path d="M${x-11} ${yBase} L${x-7} ${yTopo} h14 L${x+11} ${yBase} Z" fill="#9aa7b4" stroke="#6b7280" stroke-width="1.2"/>
+<text x="${x}" y="${yBase-6}" text-anchor="middle" font-size="9" fill="#5b6670">poste</text>`;
+export const isolPinoSVG=(x,y)=>`<g fill="#7d8791" stroke="#4b5563" stroke-width="1">
+<path d="M${x-3} ${y} v-10 h6 v10 Z"/><path d="M${x-9} ${y-10} q9 -7 18 0 l-3 6 h-12 Z"/>
+<path d="M${x-7} ${y-20} q7 -6 14 0 l-2 5 h-10 Z"/><circle cx="${x}" cy="${y-27}" r="4.5"/></g>`;
+export const ancoraSVG=(x,y,dir=1)=>`<g><circle cx="${x}" cy="${y}" r="6" fill="none" stroke="#4b5563" stroke-width="2.4"/><circle cx="${x}" cy="${y}" r="2" fill="#4b5563"/></g>`;
+export const neutroSVG=(x,y=210)=>`<line x1="${x}" y1="${y}" x2="${x-26}" y2="${y}" stroke="#4b5563" stroke-width="3"/>
+<circle cx="${x-32}" cy="${y}" r="7" fill="#374151"/><circle cx="${x-32}" cy="${y}" r="3" fill="#d1d5db"/>
+<text x="${x-44}" y="${y+3}" text-anchor="end" font-size="10" fill="#5b6670">neutro</text>`;
+const cotaSVG=(x1,x2,x3,rot1,rot2,y=34)=>`<g stroke="#8a939c" stroke-width="1.2">
+<line x1="${x1}" y1="${y}" x2="${x3}" y2="${y}"/><line x1="${x1}" y1="${y-6}" x2="${x1}" y2="${y+6}"/>
+<line x1="${x2}" y1="${y-6}" x2="${x2}" y2="${y+6}"/><line x1="${x3}" y1="${y-6}" x2="${x3}" y2="${y+6}"/></g>
+<text x="${(x1+x2)/2}" y="${y-8}" text-anchor="middle" font-size="10" fill="#5b6670">${rot1}</text>
+<text x="${(x2+x3)/2}" y="${y-8}" text-anchor="middle" font-size="10" fill="#5b6670">${rot2}</text>`;
 export function svgEstrutura(fam,tipo,mostrarCodigo=false){
-  // fam: N M B T U TE · tipo 1 tangente 2 ângulo 3 encabeçamento simples 4 duplo
-  const px=fam==="B"?92:fam==="M"?158:200;
-  const cy=96; // cruzeta
-  let xs,cota,rotuloCota;
-  if(fam==="B"){xs=[112,200,288];cota="600 · 600 mm";}
-  else if(fam==="T"){xs=[92,200,308];cota="900 · 900 mm";}
-  else if(fam==="TE"){xs=[62,200,338];cota="cruzeta de aço 2,80 m";}
-  else{xs=[102,200,298];cota="850 · 850 mm";}
-  let s=`<svg viewBox="0 0 400 372" width="100%" role="img" aria-label="Estrutura ${fam}${tipo}">
-  <rect width="400" height="372" fill="#e0f2fe"/><rect y="336" width="400" height="36" fill="#86efac"/>
-  <text x="12" y="22" font-size="11" font-weight="bold" fill="#334155">VISTA FRONTAL</text>`;
-  s+=posteSVG(px);
+  const px=fam==="B"?74:fam==="M"?141:200;
+  const cy=96;
+  let xs,rotCota;
+  if(fam==="B"){xs=[156,244,333];rotCota=["600","600"];}
+  else if(fam==="T"){xs=[67,200,333];rotCota=["900","900"];}
+  else if(fam==="TE"){xs=[84,200,316];rotCota=["1100","1100"];}
+  else if(fam==="M"){xs=[82,207,333];rotCota=["850","850"];}
+  else{xs=[74,200,326];rotCota=["850","850"];}
+  const comTopo=mostrarCodigo===false;
+  let s=`<svg viewBox="0 0 400 ${comTopo?330:226}" width="100%" role="img" aria-label="Estrutura ${fam}${tipo}">
+  <rect width="400" height="${comTopo?330:226}" rx="10" fill="#f7fafc"/>
+  <text x="10" y="18" font-size="9" letter-spacing="1" fill="#8a939c">VISTA FRONTAL</text>`;
+  s+=cotaSVG(xs[0],xs[1],xs[2],rotCota[0],rotCota[1]);
+  s+=posteSVG(px,fam==="U"?66:tipo===3?44:66,196);
   if(fam==="U"){
-    s+=`<rect x="${px-7}" y="38" width="14" height="86" fill="#6b7280" stroke="#374151"/>
-    <text x="${px+16}" y="52" font-size="10" fill="#475569">suporte vertical (sem cruzeta)</text>`;
-    xs=[78,200,322];
-    s+=xs.map((x,i)=>isolPinoSVG(x,i===1?52:82)).join("");
-    s+=`<path d="M0 46 H400" stroke="#111827" stroke-width="2.5"/><path d="M0 76 H400" stroke="#111827" stroke-width="2" opacity=".55"/>`;
+    s+=`<rect x="${px-6}" y="52" width="12" height="92" fill="#8a939c" stroke="#4b5563"/>
+    <text x="${px+14}" y="66" font-size="10" fill="#5b6670">suporte vertical</text>`;
+    xs=[92,200,308];
+    s+=xs.map((x,i)=>isolPinoSVG(x,i===1?64:96)).join("");
+    s+=`<text x="58" y="72" font-size="10" fill="#5b6670">isolador de pino</text>`;
   }else{
-    const w=fam==="TE"?330:280,x0=200-w/2;
-    s+=`<rect x="${x0}" y="${cy}" width="${w}" height="15" fill="${fam==="TE"?"#64748b":"#92400e"}" stroke="#451a03"/>
-    <line x1="${px}" y1="${cy+58}" x2="${x0+26}" y2="${cy+15}" stroke="#374151" stroke-width="5"/>
-    <line x1="${px}" y1="${cy+58}" x2="${x0+w-26}" y2="${cy+15}" stroke="#374151" stroke-width="5"/>
-    <text x="200" y="${cy+34}" text-anchor="middle" font-size="10" fill="#475569">${fam==="TE"?"cruzeta de aço 2,80 m":"cruzeta 2,00 m"} · fases ${cota}</text>`;
-    if(fam==="T")s+=`<rect x="193" y="58" width="14" height="40" fill="#6b7280"/><path d="M182 58 h36 l-8 -12 h-20 Z" fill="#0ea5e9"/><text x="238" y="54" font-size="10" fill="#475569">fase central elevada + protetor</text>`;
-    if(tipo===2){ // ângulo: cruzeta dupla, 6 isoladores
-      s+=`<rect x="${x0}" y="${cy+30}" width="${w}" height="13" fill="#92400e" stroke="#451a03" opacity=".9"/>`;
-      s+=xs.map(x=>isolPinoSVG(x,cy)).join("")+xs.map(x=>isolPinoSVG(x,cy+30)).join("");
-      s+=xs.map(x=>`<path d="M0 ${cy-38} L${x} ${cy-38} L400 ${cy+6}" stroke="#111827" fill="none" stroke-width="2.2"/>`).join("");
-    }else if(tipo===1){ // tangente: laço pré-formado
-      s+=xs.map((x,i)=>isolPinoSVG(x,fam==="T"&&i===1?cy-38:cy)).join("");
-      s+=xs.map((x,i)=>{const y=fam==="T"&&i===1?cy-76:cy-38;
-        return `<path d="M0 ${y} H400" stroke="#111827" stroke-width="2.4"/><path d="M${x-14} ${y+4} q14 10 28 0" stroke="#b45309" fill="none" stroke-width="3"/>`;}).join("");
-    }else if(tipo===3){ // encabeçamento simples
-      s+=xs.map(x=>ancoraSVG(x+8,cy+8,1)).join("");
-      s+=xs.map(x=>`<path d="M0 ${cy+8} H${x+8} M${x+58} ${cy+8} q26 44 -6 92" stroke="#111827" fill="none" stroke-width="2.3"/>`).join("");
-      if(fam==="B"||fam==="M")s+=`<line x1="${px}" y1="178" x2="336" y2="336" stroke="#374151" stroke-width="4"/><text x="300" y="286" font-size="10" fill="#475569">estai</text>`;
-    }else{ // encabeçamento duplo + jumpers
-      s+=xs.map(x=>ancoraSVG(x-52,cy+8,1)+ancoraSVG(x+8,cy+8,1)).join("");
-      s+=`<path d="M0 ${cy+8} H400" stroke="#111827" stroke-width="2" opacity=".35"/>`;
-      s+=xs.map(x=>`<path d="M${x-4} ${cy+8} q4 40 12 40" stroke="#b45309" fill="none" stroke-width="3"/>`).join("");
+    const w=296,x0=52;
+    const corCruzeta=fam==="TE"?"#7d8791":"#8a9a7b";
+    s+=`<rect x="${x0}" y="${cy}" width="${w}" height="11" fill="${corCruzeta}" stroke="#5d6e55" stroke-width="1"/>
+    <rect x="${px-13}" y="${cy-3}" width="26" height="17" fill="#9aa3ab" stroke="#6b7280"/>`;
+    // mão francesa: N/T/TE em V; M/B longa diagonal
+    if(fam==="M"||fam==="B"){
+      s+=`<line x1="${px+8}" y1="206" x2="${x0+w-34}" y2="${cy+11}" stroke="#4b5563" stroke-width="3"/>`;
+    }else{
+      s+=`<line x1="${px}" y1="188" x2="${x0+52}" y2="${cy+11}" stroke="#4b5563" stroke-width="3"/>
+      <line x1="${px}" y1="188" x2="${x0+w-52}" y2="${cy+11}" stroke="#4b5563" stroke-width="3"/>`;
+    }
+    s+=`<text x="${x0+w-6}" y="${cy+30}" text-anchor="end" font-size="10" fill="#5b6670">cruzeta ${fam==="TE"?"2,80":"2,00"} m</text>
+    <text x="${fam==="M"||fam==="B"?x0+w-70:268}" y="${fam==="M"||fam==="B"?cy+52:176}" font-size="10" fill="#5b6670">mão francesa</text>`;
+    if(fam==="T")s+=`<rect x="194" y="76" width="12" height="44" fill="#8a939c" stroke="#4b5563"/><path d="M182 76 h36 l-9 -13 h-18 Z" fill="#5b6670"/><text x="240" y="72" font-size="10" fill="#5b6670">protetor</text>`;
+    if(tipo===3){
+      s+=xs.map(x=>ancoraSVG(x,cy+5)).join("");
+      s+=`<text x="58" y="${cy-14}" font-size="10" fill="#5b6670">porca olhal</text>`;
+      if(fam==="M"||fam==="B"||fam==="N")s+=`<path d="M${x0+w-8} ${cy+5} L368 58" stroke="#4b5563" stroke-width="2.4"/><ellipse cx="356" cy="76" rx="7" ry="11" transform="rotate(38 356 76)" fill="#7d8791" stroke="#4b5563"/><text x="366" y="52" font-size="10" fill="#5b6670">estai</text>`;
+    }else{
+      s+=xs.map((x,i)=>isolPinoSVG(x,fam==="T"&&i===1?cy-42:cy)).join("");
+      s+=`<text x="58" y="${cy-34}" font-size="10" fill="#5b6670">isolador de pino</text>`;
+      if(tipo===4)s+=xs.map(x=>ancoraSVG(x,cy+22)).join("");
+      if(tipo===2)s+=`<rect x="${x0}" y="${cy+20}" width="${w}" height="8" fill="${corCruzeta}" opacity=".65"/>`;
     }
   }
-  s+=neutroSVG(px);
-  // vista de cima (inset)
-  const vx=316,vy=238;
-  s+=`<g><rect x="${vx-44}" y="${vy-40}" width="88" height="86" rx="8" fill="#f8fafc" stroke="#94a3b8"/>
-  <text x="${vx}" y="${vy-26}" text-anchor="middle" font-size="9" font-weight="bold" fill="#334155">VISTA DE CIMA</text>
-  <circle cx="${vx+(fam==="B"?-30:fam==="M"?-14:0)}" cy="${vy+8}" r="7" fill="#9ca3af" stroke="#4b5563"/>
-  ${fam==="U"?`<circle cx="${vx}" cy="${vy+8}" r="4" fill="#374151"/>`:`<line x1="${vx-36}" y1="${vy+8}" x2="${vx+36}" y2="${vy+8}" stroke="#92400e" stroke-width="6"/>`}
-  ${tipo===2?`<path d="M${vx-40} ${vy-12} L${vx} ${vy+2} L${vx+40} ${vy+26}" stroke="#111827" fill="none" stroke-width="2"/>`:
-    tipo===1?`<line x1="${vx-40}" y1="${vy+2}" x2="${vx+40}" y2="${vy+2}" stroke="#111827" stroke-width="2"/>`:
-    `<line x1="${vx-40}" y1="${vy+2}" x2="${vx+8}" y2="${vy+2}" stroke="#111827" stroke-width="2"/><path d="M${vx+8} ${vy+2} q18 16 32 10" stroke="#b45309" fill="none" stroke-width="2"/>`}
-  </g>`;
-  if(mostrarCodigo)s+=`<circle cx="${px}" cy="262" r="17" fill="#facc15" stroke="#92400e"/><text x="${px}" y="267" text-anchor="middle" font-size="12" font-weight="bold">${fam}${tipo}</text>`;
+  s+=neutroSVG(px,158);
+  if(comTopo){
+    const planY=262;
+    s+=`<line x1="0" y1="208" x2="400" y2="208" stroke="#d3dfe9"/><text x="10" y="224" font-size="9" letter-spacing="1" fill="#8a939c">VISTA DE CIMA</text>`;
+    s+=`<rect x="52" y="${planY-(tipo===1?4:9)}" width="296" height="7" rx="1.5" fill="#8a9a7b" stroke="#5d6e55"/>`;
+    if(tipo!==1)s+=`<rect x="52" y="${planY+3}" width="296" height="7" rx="1.5" fill="#8a9a7b" stroke="#5d6e55"/>`;
+    s+=`<circle cx="${px}" cy="${planY}" r="10" fill="#9aa7b4" stroke="#66788a"/>`;
+    const fasesTopo=fam==="U"?[200]:xs;
+    fasesTopo.forEach(x=>{
+      if(tipo===1)s+=`<line x1="${x}" y1="232" x2="${x}" y2="322" stroke="#26313d" stroke-width="2.4"/><circle cx="${x}" cy="${planY}" r="5.5" fill="#6e7d8c"/>`;
+      else if(tipo===2)s+=`<path d="M${x-34} 232 L${x} ${planY-6} L${x} ${planY+6} L${x+34} 322" stroke="#26313d" fill="none" stroke-width="2.4"/><circle cx="${x}" cy="${planY-6}" r="5" fill="#6e7d8c"/><circle cx="${x}" cy="${planY+6}" r="5" fill="#6e7d8c"/>`;
+      else if(tipo===3)s+=`<circle cx="${x}" cy="${planY+8}" r="3.2" fill="none" stroke="#4c5e6e" stroke-width="2"/><path d="M${x} ${planY+12} v28" stroke="#26313d" stroke-width="2.2"/><path d="M${x} ${planY+8} q10 -34 4 -46" stroke="#d98a00" fill="none" stroke-width="2.2"/>`;
+      else s+=`<circle cx="${x}" cy="${planY+8}" r="3.2" fill="none" stroke="#4c5e6e" stroke-width="2"/><circle cx="${x}" cy="${planY-8}" r="3.2" fill="none" stroke="#4c5e6e" stroke-width="2"/><path d="M${x+8} ${planY-40} Q${x+26} ${planY} ${x+8} ${planY+40}" stroke="#d98a00" fill="none" stroke-width="2.2"/>`;
+    });
+    if(tipo===3)s+=`<text x="330" y="322" font-size="9" fill="#5b7186">isolador de ancoragem</text>`;
+    if(tipo===4)s+=`<text x="330" y="${planY+4}" font-size="9" fill="#5b7186">jumper</text>`;
+  }
   return s+"</svg>";}
-export const FAMILIAS={N:"Normal — poste no centro da cruzeta",M:"Meio-beco — cruzeta deslocada",B:"Beco — poste na extremidade, mão francesa longa",
-  T:"Fase central elevada em suporte vertical",U:"Suporte vertical, sem cruzeta",TE:"Cruzeta de aço de 2,80 m"};
-export const TIPOS={1:"Tangente",2:"Ângulo (cruzeta dupla)",3:"Encabeçamento simples",4:"Encabeçamento duplo"};
+export const FAMILIAS={N:"Normal — poste no centro da cruzeta",M:"Meio-beco — cruzeta deslocada",B:"Beco — poste na extremidade",
+  T:"Fase central elevada",U:"Monofásica — suporte vertical, sem cruzeta",TE:"Cruzeta de aço de 2,80 m"};
+export const TIPOS={1:"Tangente ou pequenos ângulos",2:"Ângulos",3:"Encabeçamento simples (fim de linha)",4:"Ângulos e encabeçamento duplo"};
 export const ESTRUTURAS=[["N",1],["N",2],["N",3],["N",4],["M",1],["M",2],["M",3],["M",4],
   ["B",1],["B",2],["B",3],["B",4],["T",1],["T",2],["TE",1],["U",1],["U",2],["U",3],["U",4]];
+export const LEGADAS=new Set(["N1","N2"]);
 
 
 export const MODELOS_CHAVE=[
@@ -193,8 +207,8 @@ export function desenhoChave(modelo,x,aberta){
     <path d="M${x} 174 q6 34 -4 64" stroke="#111827" stroke-width="2.5" fill="none"/>`;}
 
 export function svgChavePasso(modelo,passo,total){
-  const comum=`<rect width="400" height="300" fill="#e0f2fe"/><rect y="268" width="400" height="32" fill="#86efac"/>${posteSVG(200,54,272)}
-  <rect x="60" y="82" width="280" height="14" fill="#92400e" stroke="#451a03"/>`;
+  const comum=`<rect width="400" height="${comTopo?330:226}" rx="10" fill="#f7fafc"/><rect y="268" width="400" height="32" fill="#e5e7eb"/>${posteSVG(200,54,272)}
+  <rect x="60" y="82" width="280" height="11" fill="#8a9a7b" stroke="#5d6e55"/>`;
   let desenho="";
   if(modelo==="religadora")desenho=[110,200,290].map(x=>`<rect x="${x-20}" y="104" width="40" height="66" rx="9" fill="#475569" stroke="#1e293b"/><circle cx="${x}" cy="96" r="8" fill="#fbbf24"/><path d="M${x} 170 v44" stroke="#111827" stroke-width="2.5"/>`).join("")+
     `<rect x="158" y="222" width="84" height="34" rx="6" fill="#111827"/><text x="200" y="243" text-anchor="middle" font-size="11" fill="#facc15">BLOQUEIO</text>`;
@@ -219,9 +233,8 @@ export const PASSOS_TRAFO=["Elaborar a APR, sinalizar e delimitar a área de tra
  "Retirar o aterramento, fechar as chaves e testar a tensão"];
 export function svgTrafo(passo){
   const altura=passo>=5?150:passo>=4?205:150;
-  return `<svg viewBox="0 0 400 330" width="100%"><rect width="400" height="330" fill="#e0f2fe"/>
-  <rect y="300" width="400" height="30" fill="#86efac"/>${posteSVG(200,40,304)}
-  <rect x="62" y="72" width="276" height="14" fill="#92400e" stroke="#451a03"/>
+  return `<svg viewBox="0 0 400 330" width="100%"><rect width="400" height="330" rx="14" fill="#f7fafc"/><rect y="300" width="400" height="30" fill="#e5e7eb"/>${posteSVG(200,40,304)}
+  <rect x="62" y="72" width="276" height="11" fill="#8a9a7b" stroke="#5d6e55"/>
   ${[104,200,296].map(x=>isolPinoSVG(x,72)).join("")}
   <path d="M0 36 H400" stroke="#111827" stroke-width="2.5"/>
   <g transform="translate(0 ${altura-150})"><rect x="158" y="150" width="84" height="98" rx="13" fill="#475569" stroke="#1e293b" stroke-width="3"/>
