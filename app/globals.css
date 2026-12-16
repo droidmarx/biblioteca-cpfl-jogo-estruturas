@@ -1663,3 +1663,30 @@ textarea {
 .estrutura-desc{display:block;color:var(--texto-suave);font-size:16px;margin-top:4px;line-height:1.35}
 .aba.ativa{background:linear-gradient(180deg,#f7b731,#f59e0b);color:#1a1205;border-color:transparent}
 @media(max-width:420px){.estrutura-codigo{font-size:22px}.estrutura-desc{font-size:14px}}
+
+/* ===== Igualação layout/intro página Muse (print 11:47) ===== */
+body{background:#071423}
+.topo{padding:12px 18px 10px;background:#071423;border-bottom:0;box-shadow:none;backdrop-filter:none}
+.topo .marca,#placar-topo{display:none}
+.abas{width:100%;max-width:980px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;flex-wrap:nowrap}
+.aba{height:52px;padding:0 8px;font-size:17px;font-weight:600;color:#c7d2e0;background:#13263e;border:1px solid #2b435f;border-radius:999px;white-space:nowrap}
+.aba.ativa{background:#f5a623;color:#111;border-color:#f5a623;box-shadow:none}
+.conteudo{width:min(980px,100%);padding:6px 18px 24px}
+.painel>h2{font-size:24px;margin:14px 2px 12px;color:#fff}
+.familia-cabecalho{background:#102238;border-color:#243a55;border-radius:16px;padding:18px 20px;font-size:17px}
+.galeria-estruturas{gap:14px}
+.estrutura-card{background:#0c1c31;border-color:#243a55;border-radius:18px}
+.manual-card,.resposta-card,#palco{background:#0c1c31;border:1px solid #243a55;border-radius:18px}
+.chip,.sugerida,.modo-jogo,.opcoes button{background:#13263e;border:1px solid #2b435f;color:#dbe6f2;border-radius:999px}
+.chip.ativa,.modo-jogo.ativa,.opcoes button.ativa{background:#f5a623;color:#111;border-color:#f5a623}
+input#busca,input#pergunta{background:#0c1c31;border:1px solid #2b435f;border-radius:14px;color:#fff;padding:14px 16px;width:100%}
+.rodape{padding:20px 18px 32px;text-align:center;color:#8fa3ba}
+#intro{padding:24px 18px;background:radial-gradient(700px 420px at 50% 16%,rgba(56,189,248,.25),transparent 62%),radial-gradient(600px 360px at 50% 92%,rgba(245,166,35,.18),transparent 60%),linear-gradient(180deg,#0a1a33,#050d1a)}
+.intro-conteudo{width:min(760px,100%)}
+.intro-topo{display:flex;flex-direction:column;align-items:center;text-align:center}
+.intro-selo-senai{padding:10px 28px;border-radius:16px}
+.intro-titulo{font-size:clamp(28px,6vw,44px)}
+.intro-barra{margin:18px auto 0}
+.intro-acoes{margin-top:18px}
+#intro-cena{width:min(760px,100%)}
+@media(max-width:520px){.aba{font-size:15px;height:48px}.conteudo{padding:4px 14px 20px}.topo{padding:10px 14px 8px}}

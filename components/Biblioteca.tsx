@@ -212,10 +212,10 @@ export default function Biblioteca() {
     <>
       {intro && (
         <div id="intro" className={introSaindo ? "saindo" : ""}>
-          <div className="intro-topo">
+          <div className="intro-conteudo"><div className="intro-topo">
             <div className="intro-selo-senai" role="img" aria-label="SENAI"><span className="senai-texto">SENAI</span></div>
             <div>
-              <h1>Biblioteca CPFL e Jogo de Estruturas</h1>
+              <h1 className="intro-titulo">Biblioteca CPFL e Jogo de Estruturas</h1>
               <p className="intro-credito">created by Guilherme Ortiz</p>
               <p className="intro-turma"><span className="selo-turma">TURMA 2026</span></p>
             </div>
@@ -225,12 +225,12 @@ export default function Biblioteca() {
             <p id="intro-legenda">{intro.legenda}</p>
           </>}
           <div className="intro-barra"><div id="intro-progresso" key={introFase} style={{ animation: `introLoad ${introFase === 1 ? "4.4s" : "5s"} linear forwards` }} /></div>
-          <div className="intro-botoes">
+          <div className="intro-botoes intro-acoes">
             {introFase === 1
               ? <button id="intro-entrar" type="button" onClick={() => avancarIntro()}>Entrar</button>
               : <button id="intro-entrar" type="button" onClick={fecharIntro}>Entrar no site agora</button>}
             <button id="intro-pular" type="button" onClick={fecharIntro}>Pular</button>
-          </div>
+          </div></div>
         </div>
       )}
 
@@ -241,13 +241,13 @@ export default function Biblioteca() {
         </div>
         <span id="placar-topo">⭐ {pontos} pts</span>
         <nav className="abas" aria-label="Seções principais">
-          {[["biblioteca", "📚 Biblioteca"], ["perguntar", "❓ Perguntar"], ["jogo", "🎮 Jogo"]].map(([id, rotulo]) => (
+          {[["biblioteca", "📚 Biblioteca"], ["perguntar", "💬 Perguntar"], ["jogo", "🎮 Jogo"]].map(([id, rotulo]) => (
             <button key={id} type="button" className={`aba ${aba === id ? "ativa" : ""}`} data-aba={id} onClick={() => setAba(id)}>{rotulo}</button>
           ))}
         </nav>
       </header>
 
-      <main>
+      <main className="conteudo">
         <section id="aba-biblioteca" className={`painel ${aba === "biblioteca" ? "ativa" : ""}`}>
           <h2>📚 Biblioteca de manuais</h2>
           <input id="busca" placeholder="Buscar manual ou capítulo… (ex.: GLV, B3, religação)" value={busca} onChange={e => setBusca(e.target.value)} />
