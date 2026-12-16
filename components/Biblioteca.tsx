@@ -33,13 +33,14 @@ export default function Biblioteca() {
     setHistoricoJogo(JSON.parse(localStorage.getItem("cpfl-historico-jogo") || "[]"));
     const ultima = localStorage.getItem("cpfl-ultima-intro");
     const opcoes = INTROS.filter((c: any) => c.id !== ultima);
-    const cena = opcoes[Math.floor(Math.random() * opcoes.length)] || INTROS[0];
+    const sorteio = window.crypto?.getRandomValues ? window.crypto.getRandomValues(new Uint32Array(1))[0] / 4294967296 : Math.random();
+    const cena = opcoes[Math.floor(sorteio * opcoes.length)] || INTROS[0];
     localStorage.setItem("cpfl-ultima-intro", cena.id);
     setIntro({ legenda: cena.legenda, svg: cena.svg() });
     const reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    // Cena animada logo de início, junto do SENAI/créditos: ~6s no total,
+    // Cena animada logo de início, junto do SENAI/créditos: ~5s no total, igual à página Muse,
     // sem botões — a intro abre sozinha ao fim da animação.
-    timerIntro.current = setTimeout(fecharIntro, reduzido ? 900 : 6000);
+    timerIntro.current = setTimeout(fecharIntro, reduzido ? 900 : 5000);
     return () => clearTimeout(timerIntro.current);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -219,6 +220,7 @@ export default function Biblioteca() {
             <circle className="intro-faisca-ponto ponto-2" cx="520" cy="42" r="4" />
             <circle className="intro-faisca-ponto ponto-3" cx="780" cy="54" r="5" />
           </svg>
+          <div className="intro-estrelas" aria-hidden="true">{Array.from({length:26}).map((_,i)=><span key={i} style={{left:`${(i*37)%100}%`,animationDelay:`${(i%9)*0.45}s`,animationDuration:`${3.2+(i%5)*0.7}s`}} />)}</div>
           <div className="intro-conteudo"><div className="intro-topo">
             <div className="intro-selo-senai" role="img" aria-label="SENAI"><span className="senai-texto">SENAI</span></div>
             <div>
@@ -233,7 +235,7 @@ export default function Biblioteca() {
               : <div className="intro-cena-espera" aria-hidden="true"><span>⚡</span></div>}
           </div>
           <p id="intro-legenda">{intro.legenda}</p>
-          <div className="intro-barra"><div id="intro-progresso" style={{ animation: "introLoad 6s linear forwards" }} /></div>
+          <div className="intro-barra"><div id="intro-progresso" style={{ animation: "introLoad 5s linear forwards" }} /></div>
 </div>
         </div>
       )}
