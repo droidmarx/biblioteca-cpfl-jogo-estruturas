@@ -17,9 +17,10 @@ type Feedback = { html: string; ok: boolean } | null;
 
 export default function Biblioteca() {
   const [aba, setAba] = useState("biblioteca");
-  const [intro, setIntro] = useState<{ legenda: string; svg: string } | null>(null);
+  // Intro já nasce visível no HTML inicial (animação desde o primeiro instante,
+  // sem tela parada nem flash do site); a cena sorteada entra no efeito abaixo.
+  const [intro, setIntro] = useState<{ legenda: string; svg: string } | null>({ legenda: "Energia restabelecida ⚡", svg: "" });
   const [introSaindo, setIntroSaindo] = useState(false);
-  const [introFase, setIntroFase] = useState(1);
   const [pontos, setPontos] = useState(0);
   const [sequencia, setSequencia] = useState(0);
   const [historicoJogo, setHistoricoJogo] = useState<any[]>([]);
@@ -36,14 +37,11 @@ export default function Biblioteca() {
     localStorage.setItem("cpfl-ultima-intro", cena.id);
     setIntro({ legenda: cena.legenda, svg: cena.svg() });
     const reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    timerIntro.current = setTimeout(() => avancarIntro(reduzido), reduzido ? 500 : 4400);
+    // Cena animada logo de início, junto do SENAI/créditos: ~6,5s no total.
+    timerIntro.current = setTimeout(fecharIntro, reduzido ? 900 : 6500);
     return () => clearTimeout(timerIntro.current);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  function avancarIntro(reduzido = false) {
-    clearTimeout(timerIntro.current); setIntroFase(2);
-    timerIntro.current = setTimeout(fecharIntro, reduzido ? 500 : 5000);
-  }
   function fecharIntro() {
     clearTimeout(timerIntro.current); setIntroSaindo(true);
     setTimeout(() => setIntro(null), 750);
@@ -212,6 +210,14 @@ export default function Biblioteca() {
     <>
       {intro && (
         <div id="intro" className={introSaindo ? "saindo" : ""}>
+          <svg className="intro-condutores" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
+            <path className="condutor condutor-ambar intro-corrente" d="M0 26 Q 250 74 500 34 T 1000 26" fill="none" />
+            <path className="condutor condutor-azul intro-corrente corrente-2" d="M0 52 Q 250 98 500 60 T 1000 52" fill="none" />
+            <path className="condutor condutor-fina" d="M0 80 Q 250 118 500 88 T 1000 80" fill="none" />
+            <circle className="intro-faisca-ponto" cx="250" cy="52" r="5" />
+            <circle className="intro-faisca-ponto ponto-2" cx="520" cy="42" r="4" />
+            <circle className="intro-faisca-ponto ponto-3" cx="780" cy="54" r="5" />
+          </svg>
           <div className="intro-conteudo"><div className="intro-topo">
             <div className="intro-selo-senai" role="img" aria-label="SENAI"><span className="senai-texto">SENAI</span></div>
             <div>
@@ -220,15 +226,15 @@ export default function Biblioteca() {
               <p className="intro-turma"><span className="selo-turma">TURMA 2026</span></p>
             </div>
           </div>
-          {introFase === 2 && <>
-            <div id="intro-cena"><Svg html={intro.svg} /></div>
-            <p id="intro-legenda">{intro.legenda}</p>
-          </>}
-          <div className="intro-barra"><div id="intro-progresso" key={introFase} style={{ animation: `introLoad ${introFase === 1 ? "4.4s" : "5s"} linear forwards` }} /></div>
+          <div id="intro-cena">
+            {intro.svg
+              ? <Svg html={intro.svg} />
+              : <div className="intro-cena-espera" aria-hidden="true"><span>⚡</span></div>}
+          </div>
+          <p id="intro-legenda">{intro.legenda}</p>
+          <div className="intro-barra"><div id="intro-progresso" style={{ animation: "introLoad 6.5s linear forwards" }} /></div>
           <div className="intro-botoes intro-acoes">
-            {introFase === 1
-              ? <button id="intro-entrar" type="button" onClick={() => avancarIntro()}>Entrar</button>
-              : <button id="intro-entrar" type="button" onClick={fecharIntro}>Entrar no site agora</button>}
+            <button id="intro-entrar" type="button" onClick={fecharIntro}>Entrar</button>
             <button id="intro-pular" type="button" onClick={fecharIntro}>Pular</button>
           </div></div>
         </div>
