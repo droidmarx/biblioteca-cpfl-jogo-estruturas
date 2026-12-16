@@ -90,6 +90,7 @@ export default function Biblioteca() {
 
   /* ---------- Jogo ---------- */
   const [modo, setModo] = useState("chaves");
+  const [telaJogo, setTelaJogo] = useState("modos"); // modos | modelos | config | jogando | trafo | estruturas
   const [modelo, setModelo] = useState("faca");
   const [operacao, setOperacao] = useState("abrir");
   const [distancias, setDistancias] = useState("iguais");
@@ -137,10 +138,16 @@ export default function Biblioteca() {
     setFeedback({ html: "Rodada de 10 desenhos · vale até 1000 pontos. N normal · M meio-beco · B beco · T central elevada · U sem cruzeta · TE aço 2,80 m", ok: true });
   }
   function ativarModo(m: string) {
-    setModo(m);
-    if (m === "chaves") iniciarChaves(modelo, "abrir", "iguais");
-    else if (m === "trafo") iniciarTrafo();
-    else if (subEstruturas === "quiz") novoQuiz();
+    setModo(m); setFeedback(null);
+    if (m === "chaves") setTelaJogo("modelos");
+    else if (m === "trafo") { iniciarTrafo(); setTelaJogo("trafo"); }
+    else { setTelaJogo("estruturas"); if (subEstruturas === "quiz") novoQuiz(); }
+  }
+  function escolherModelo(id: string) {
+    const mod = MODELOS_CHAVE.find((x: any) => x.id === id);
+    setFeedback(null);
+    if (mod?.clicavel) { setModelo(id); setTelaJogo("config"); }
+    else { iniciarChaves(id, "abrir", "iguais"); setTelaJogo("jogando"); }
   }
   useEffect(() => { iniciarChaves("faca", "abrir", "iguais"); /* eslint-disable-next-line */ }, []);
 
@@ -247,8 +254,8 @@ export default function Biblioteca() {
         </div>
         <span id="placar-topo">⭐ {pontos} pts</span>
         <nav className="abas" aria-label="Seções principais">
-          {[["biblioteca", "📚 Biblioteca"], ["perguntar", "💬 Perguntar"], ["jogo", "🎮 Jogo"]].map(([id, rotulo]) => (
-            <button key={id} type="button" className={`aba ${aba === id ? "ativa" : ""}`} data-aba={id} onClick={() => setAba(id)}>{rotulo}</button>
+          {[["biblioteca", "📚", "Biblioteca"], ["perguntar", "💬", "Perguntar"], ["jogo", "🎮", "Jogo"]].map(([id, icone, rotulo]) => (
+            <button key={id} type="button" className={`aba ${aba === id ? "ativa" : ""}`} data-aba={id} onClick={() => setAba(id)}><span className="aba-icone">{icone}</span><span>{rotulo}</span></button>
           ))}
         </nav>
       </header>
@@ -291,107 +298,157 @@ export default function Biblioteca() {
         </section>
 
         <section id="aba-jogo" className={`painel ${aba === "jogo" ? "ativa" : ""}`}>
-          <h2>🎮 Jogo de treinamento</h2>
-          <p>Pontos: <b id="placar">{pontos}</b> · Sequência de acertos: <b id="sequencia">{sequencia}</b></p>
-          <div className="modos-jogo">
-            {[["chaves", "🔌 Abertura de chaves"], ["trafo", "⚙️ Troca de transformador"], ["estruturas", "🏗️ Reconhecer estruturas"]].map(([id, rotulo]) => (
-              <button key={id} type="button" className={`modo-jogo ${modo === id ? "ativa" : ""}`} data-modo={id} onClick={() => ativarModo(id)}>{rotulo}</button>
-            ))}
-          </div>
+          {telaJogo === "modos" && <>
+            <h2 className="jogo-titulo">Jogo de treinamento</h2>
+            <p className="jogo-subtitulo">Pontos: <b id="placar">{pontos}</b> · Sequência de acertos: <b id="sequencia">{sequencia}</b></p>
+            <div className="lista-cards">
+              <button type="button" className="card-jogo" onClick={() => ativarModo("chaves")}>
+                <span className="card-secao">MANUAL DE MANOBRAS · ATÉ 34,5 kV</span>
+                <strong>Abertura e fechamento de chaves</strong>
+                <span className="card-desc">Faca, fusível/lâmina, by-pass, GLV, religadora, Omni Rupter, tripolar a óleo e banco de capacitor — na ordem do manual.</span>
+              </button>
+              <button type="button" className="card-jogo" onClick={() => ativarModo("trafo")}>
+                <span className="card-secao">MANUAL 92483 · SEÇÃO 7.19</span>
+                <strong>Troca de transformador</strong>
+                <span className="card-desc">Passo a passo seguro: APR, desenergizar, aterrar, içar, instalar, conferir o TAP e reenergizar.</span>
+              </button>
+              <button type="button" className="card-jogo" onClick={() => ativarModo("estruturas")}>
+                <span className="card-secao">MANUAL 92473 · SEÇÃO 6.5</span>
+                <strong>Reconhecer estruturas</strong>
+                <span className="card-desc">Quiz de 10 desenhos e galeria das estruturas N, M, B, T, U e TE, em vista frontal e de cima.</span>
+              </button>
+            </div>
+          </>}
 
-          <div id="jogo-controles">
-            {modo === "chaves" && <>
-              <div className="opcoes">
-                {MODELOS_CHAVE.map((x: any) => (
-                  <button key={x.id} type="button" className={x.id === modelo ? "ativa" : ""} onClick={() => iniciarChaves(x.id)}>{x.nome}</button>
-                ))}
-              </div>
-              {modeloAtual?.clicavel && <div className="opcoes">
-                <button type="button" className={operacao === "abrir" ? "ativa" : ""} onClick={() => iniciarChaves(modelo, "abrir")}>Abrir</button>
-                <button type="button" className={operacao === "fechar" ? "ativa" : ""} onClick={() => iniciarChaves(modelo, "fechar")}>Fechar</button>
-                <button type="button" className={distancias === "iguais" ? "ativa" : ""} onClick={() => iniciarChaves(modelo, operacao, "iguais")}>Distâncias iguais</button>
-                <button type="button" className={distancias === "diferentes" ? "ativa" : ""} onClick={() => iniciarChaves(modelo, operacao, "diferentes")}>Distâncias diferentes</button>
-              </div>}
-            </>}
-            {modo === "estruturas" && <div className="opcoes">
-              <button type="button" className={subEstruturas === "quiz" ? "ativa" : ""} onClick={() => { setSubEstruturas("quiz"); novoQuiz(); }}>🎯 Quiz</button>
-              <button type="button" className={subEstruturas === "galeria" ? "ativa" : ""} onClick={() => { setSubEstruturas("galeria"); setFeedback({ html: "Estude a galeria e depois volte ao quiz!", ok: true }); }}>🖼️ Galeria N/M/B/T/U</button>
-            </div>}
-          </div>
+          {telaJogo === "modelos" && <>
+            <button type="button" className="voltar" onClick={() => setTelaJogo("modos")}>← Modos de jogo</button>
+            <h2 className="jogo-titulo">Abertura e fechamento de chaves</h2>
+            <p className="jogo-subtitulo">Manual de manobras até 34,5 kV — escolha o modelo</p>
+            <div className="lista-cards">
+              {MODELOS_CHAVE.map((x: any) => (
+                <button key={x.id} type="button" className="card-jogo" onClick={() => escolherModelo(x.id)}>
+                  <span className="card-secao">SEÇÃO&nbsp;&nbsp;{x.secao}</span>
+                  <strong>{x.nome}</strong>
+                  <span className="card-desc">{x.descricao}</span>
+                </button>
+              ))}
+            </div>
+          </>}
 
-          <div id="palco">
-            {modo === "chaves" && modeloAtual?.clicavel && <>
-              <h3>{modeloAtual.nome} — {operacao} (distâncias {distancias})</h3>
-              <p>Toque nas três chaves na ordem correta. Manual de Manobras, seção {modeloAtual.secao} (ordem: 7.1.1).</p>
+          {telaJogo === "config" && <>
+            <button type="button" className="voltar" onClick={() => setTelaJogo("modelos")}>← Modelos de chave</button>
+            <h2 className="jogo-titulo">{modeloAtual.nome}</h2>
+            <p className="jogo-subtitulo">Manual de Manobras, seção {modeloAtual.secao} — escolha a operação e as distâncias</p>
+            <div className="lista-cards">
+              <button type="button" className="card-jogo" onClick={() => { iniciarChaves(modelo, "abrir", distancias); setTelaJogo("jogando"); }}>
+                <span className="card-secao">OPERAÇÃO</span><strong>Abrir</strong>
+                <span className="card-desc">Abrir as três chaves na ordem da seção 7.1.1.</span>
+              </button>
+              <button type="button" className="card-jogo" onClick={() => { iniciarChaves(modelo, "fechar", distancias); setTelaJogo("jogando"); }}>
+                <span className="card-secao">OPERAÇÃO</span><strong>Fechar</strong>
+                <span className="card-desc">Fechar na ordem inversa da abertura.</span>
+              </button>
+              <button type="button" className={`card-jogo ${distancias === "iguais" ? "selecionado" : ""}`} onClick={() => setDistancias("iguais")}>
+                <span className="card-secao">DISTÂNCIAS</span><strong>Distâncias iguais</strong>
+                <span className="card-desc">Ao abrir: longe do poste → meio → perto do poste.</span>
+              </button>
+              <button type="button" className={`card-jogo ${distancias === "diferentes" ? "selecionado" : ""}`} onClick={() => setDistancias("diferentes")}>
+                <span className="card-secao">DISTÂNCIAS</span><strong>Distâncias diferentes</strong>
+                <span className="card-desc">Ao abrir: perto do meio → longe do meio → meio.</span>
+              </button>
+            </div>
+          </>}
+
+          {(telaJogo === "jogando" || telaJogo === "trafo" || telaJogo === "estruturas") && <>
+            <button type="button" className="voltar" onClick={() => setTelaJogo(telaJogo === "jogando" ? "modelos" : "modos")}>← {telaJogo === "jogando" ? "Modelos de chave" : "Modos de jogo"}</button>
+            <div id="palco" className="palco-muse">
+            {telaJogo === "jogando" && modo === "chaves" && modeloAtual?.clicavel && <>
+              <h2 className="jogo-titulo">{modeloAtual.nome} — {operacao}</h2>
+              <p className="jogo-subtitulo">Distâncias {distancias} · toque nas três chaves na ordem correta (seção 7.1.1)</p>
               <div onClick={e => { const g = (e.target as HTMLElement).closest("[data-chave]"); if (g) tocarChave(+(g.getAttribute("data-chave") || 0)); }}>
                 <Svg html={svgChaves()} />
               </div>
-              {passo >= 3 && <button type="button" onClick={() => iniciarChaves()}>Jogar de novo</button>}
+              {passo >= 3 && <button type="button" className="card-jogo acao" onClick={() => iniciarChaves()}>Jogar de novo</button>}
             </>}
-            {modo === "chaves" && !modeloAtual?.clicavel && <>
-              <h3>{modeloAtual.nome}</h3>
-              <p>Manobra passo a passo — Manual de Manobras, seção {modeloAtual.secao}. <b>Passo {Math.min(passo + 1, passosAtuais.length)} de {passosAtuais.length}:</b> {detalheAtual?.prompt || "qual é o próximo passo?"}</p>
+            {telaJogo === "jogando" && modo === "chaves" && !modeloAtual?.clicavel && <>
+              <h2 className="jogo-titulo">{modeloAtual.nome}</h2>
+              <p className="jogo-subtitulo">Manobra passo a passo — seção {modeloAtual.secao}. <b>Passo {Math.min(passo + 1, passosAtuais.length)} de {passosAtuais.length}:</b> {detalheAtual?.prompt || "qual é o próximo passo?"}</p>
               <Svg html={svgChavePasso(modelo, passo, passosAtuais.length)} />
-              <div className="opcoes">
-                {opcoesPasso.map(o => <button key={o} type="button" className={erradas.includes(o) ? "errada" : ""} onClick={() => escolherPasso(o)}>{o}</button>)}
-                {passo >= passosAtuais.length && <button type="button" onClick={() => iniciarChaves()}>Jogar de novo</button>}
+              <div className="lista-cards opcoes-cards">
+                {opcoesPasso.map(o => <button key={o} type="button" className={`card-jogo ${erradas.includes(o) ? "errada" : ""}`} onClick={() => escolherPasso(o)}><strong>{o}</strong></button>)}
+                {passo >= passosAtuais.length && <button type="button" className="card-jogo acao" onClick={() => iniciarChaves()}>Jogar de novo</button>}
               </div>
             </>}
-            {modo === "trafo" && <>
-              <h3>Troca de transformador — passo a passo</h3>
-              <p>Sequência segura (manual 92483, seção 7.19). <b>Passo {Math.min(passo + 1, PASSOS_TRAFO.length)} de {PASSOS_TRAFO.length}:</b> {detalheAtual?.prompt || "qual é o próximo passo?"}</p>
+            {telaJogo === "trafo" && <>
+              <h2 className="jogo-titulo">Troca de transformador</h2>
+              <p className="jogo-subtitulo">Sequência segura (manual 92483, seção 7.19). <b>Passo {Math.min(passo + 1, PASSOS_TRAFO.length)} de {PASSOS_TRAFO.length}:</b> {detalheAtual?.prompt || "qual é o próximo passo?"}</p>
               <Svg html={svgTrafo(passo)} />
-              <div className="opcoes">
-                {opcoesPasso.map(o => <button key={o} type="button" className={erradas.includes(o) ? "errada" : ""} onClick={() => escolherPasso(o)}>{o}</button>)}
-                {passo >= PASSOS_TRAFO.length && <button type="button" onClick={iniciarTrafo}>Jogar de novo</button>}
+              <div className="lista-cards opcoes-cards">
+                {opcoesPasso.map(o => <button key={o} type="button" className={`card-jogo ${erradas.includes(o) ? "errada" : ""}`} onClick={() => escolherPasso(o)}><strong>{o}</strong></button>)}
+                {passo >= PASSOS_TRAFO.length && <button type="button" className="card-jogo acao" onClick={iniciarTrafo}>Jogar de novo</button>}
               </div>
             </>}
-            {modo === "estruturas" && subEstruturas === "galeria" && <>
-              <h3>Galeria de estruturas básicas (manual 92473 · 6.5)</h3>
-              <p>Vista frontal + vista de cima, com cotas. 1 tangente · 2 ângulo · 3 encabeçamento simples · 4 duplo.</p>
-              {["N","M","B","T","U","TE"].map(fam => (
-                <div key={fam}>
-                  <div className="familia-cabecalho"><span className="familia-letra">{fam}</span> — {(FAMILIAS as any)[fam]}</div>
-                  <div className="galeria-estruturas">
-                    {ESTRUTURAS.filter(([f]: any) => f === fam).map(([f, t]: any) => (
-                      <figure key={f + t} className="estrutura-card">
-                        <Svg html={svgEstrutura(f, t, true)} />
-                        <figcaption>
-                          <span className="estrutura-codigo">{f}{t}</span>
-                          {LEGADAS.has(f + t) && <span className="legada"> legada</span>}
-                          <span className="estrutura-desc">{(TIPOS as any)[t]}</span>
-                        </figcaption>
-                      </figure>
-                    ))}
+            {telaJogo === "estruturas" && <>
+              <h2 className="jogo-titulo">Reconhecer estruturas</h2>
+              <p className="jogo-subtitulo">Estruturas básicas 15/25 kV — manual 92473, seção 6.5</p>
+              <div className="lista-cards">
+                <button type="button" className={`card-jogo ${subEstruturas === "quiz" ? "selecionado" : ""}`} onClick={() => { setSubEstruturas("quiz"); novoQuiz(); }}>
+                  <span className="card-secao">QUIZ</span><strong>🎯 Quiz — 10 desenhos</strong>
+                  <span className="card-desc">Rodada de 10 estruturas sorteadas, vale até 1000 pontos.</span>
+                </button>
+                <button type="button" className={`card-jogo ${subEstruturas === "galeria" ? "selecionado" : ""}`} onClick={() => { setSubEstruturas("galeria"); setFeedback({ html: "Estude a galeria e depois volte ao quiz!", ok: true }); }}>
+                  <span className="card-secao">GALERIA</span><strong>🖼️ Galeria N/M/B/T/U</strong>
+                  <span className="card-desc">Todas as estruturas em vista frontal, com cotas.</span>
+                </button>
+              </div>
+              {subEstruturas === "galeria" && <>
+                {["N","M","B","T","U","TE"].map(fam => (
+                  <div key={fam}>
+                    <div className="familia-cabecalho"><span className="familia-letra">{fam}</span> — {(FAMILIAS as any)[fam]}</div>
+                    <div className="galeria-estruturas">
+                      {ESTRUTURAS.filter(([f]: any) => f === fam).map(([f, t]: any) => (
+                        <figure key={f + t} className="estrutura-card">
+                          <Svg html={svgEstrutura(f, t, true)} />
+                          <figcaption>
+                            <span className="estrutura-codigo">{f}{t}</span>
+                            {LEGADAS.has(f + t) && <span className="legada"> legada</span>}
+                            <span className="estrutura-desc">{(TIPOS as any)[t]}</span>
+                          </figcaption>
+                        </figure>
+                      ))}
+                    </div>
                   </div>
+                ))}
+              </>}
+              {subEstruturas === "quiz" && quiz && <>
+                <h3>Que estrutura é esta?</h3>
+                {rodada && <p><b>Desenho {Math.min(rodada.indice + 1, 10)} de 10</b> · Rodada: <b>{rodada.pontos} de 1000 pontos</b></p>}
+                <p>Observe cruzeta, posição do poste, isoladores e condutores (frontal + vista de cima).</p>
+                <Svg html={svgEstrutura(quiz.fam, quiz.tipo, false)} />
+                <div className="lista-cards opcoes-cards">
+                  {rodada?.fim
+                    ? <button type="button" className="card-jogo acao" onClick={novoQuiz}>🎯 Nova rodada (10 desenhos)</button>
+                    : quiz.opcoes.map((o: string) => <button key={o} type="button" className={`card-jogo ${erradas.includes(o) ? "errada" : ""}`} onClick={() => responderEstrutura(o)}><strong>{o}</strong></button>)}
                 </div>
-              ))}
+              </>}
             </>}
-            {modo === "estruturas" && subEstruturas === "quiz" && quiz && <>
-              <h3>Que estrutura é esta?</h3>
-              {rodada && <p><b>Desenho {Math.min(rodada.indice + 1, 10)} de 10</b> · Rodada: <b>{rodada.pontos} de 1000 pontos</b></p>}
-              <p>Observe cruzeta, posição do poste, isoladores e condutores (frontal + vista de cima).</p>
-              <Svg html={svgEstrutura(quiz.fam, quiz.tipo, false)} />
-              <div className="opcoes">
-                {rodada?.fim
-                  ? <button type="button" onClick={novoQuiz}>🎯 Nova rodada (10 desenhos)</button>
-                  : quiz.opcoes.map((o: string) => <button key={o} type="button" className={erradas.includes(o) ? "errada" : ""} onClick={() => responderEstrutura(o)}>{o}</button>)}
-              </div>
-            </>}
-          </div>
+            </div>
+          </>}
 
           <div id="feedback" aria-live="polite">
-            {feedback && <div className={`feedback-card ${feedback.ok ? "ok" : "erro"}`} dangerouslySetInnerHTML={{ __html: feedback.html }} />}
+            {feedback && telaJogo !== "modos" && telaJogo !== "modelos" && telaJogo !== "config" && <div className={`feedback-card ${feedback.ok ? "ok" : "erro"}`} dangerouslySetInnerHTML={{ __html: feedback.html }} />}
           </div>
-          <button id="btn-reiniciar-jogo" type="button" onClick={() => {
-            setPontos(0); setSequencia(0); setHistoricoJogo([]);
-            localStorage.setItem("cpfl-pontos", "0"); localStorage.setItem("cpfl-sequencia", "0"); localStorage.setItem("cpfl-historico-jogo", "[]");
-            ativarModo(modo); setFeedback({ html: "Placar zerado. Bom treino! ⚡", ok: true });
-          }}>↺ Reiniciar jogo</button>
-          <h3 className="subtitulo-secao">Histórico do jogo</h3>
-          <div id="historico-jogo">
-            {historicoJogo.length > 0 && <ul>{historicoJogo.slice(0, 8).map((h, i) => <li key={i}>{h.ok ? "✅" : "❌"} {h.texto} <small>({h.pts > 0 ? "+" : ""}{h.pts})</small></li>)}</ul>}
-          </div>
+          {telaJogo === "modos" && <>
+            <button id="btn-reiniciar-jogo" type="button" onClick={() => {
+              setPontos(0); setSequencia(0); setHistoricoJogo([]);
+              localStorage.setItem("cpfl-pontos", "0"); localStorage.setItem("cpfl-sequencia", "0"); localStorage.setItem("cpfl-historico-jogo", "[]");
+              setFeedback({ html: "Placar zerado. Bom treino! ⚡", ok: true });
+            }}>↺ Reiniciar jogo</button>
+            <h3 className="subtitulo-secao">Histórico do jogo</h3>
+            <div id="historico-jogo">
+              {historicoJogo.length > 0 && <ul>{historicoJogo.slice(0, 8).map((h, i) => <li key={i}>{h.ok ? "✅" : "❌"} {h.texto} <small>({h.pts > 0 ? "+" : ""}{h.pts})</small></li>)}</ul>}
+            </div>
+          </>}
         </section>
       </main>
 
