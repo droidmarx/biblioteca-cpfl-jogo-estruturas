@@ -1,27 +1,31 @@
-// Serve os episódios de revisão em áudio (MP3 guardado em base64 no repo,
-// mesmo padrão das fotos da galeria iLash — o conector do GitHub só aceita texto).
-import { audioBase64 as ep1 } from "../dados/ep1-chaves-e-estruturas";
-import { audioBase64 as ep2 } from "../dados/ep2-transformador";
-import { audioBase64 as ep3 } from "../dados/ep3-tarefas-comerciais";
-import { audioBase64 as ep4 } from "../dados/ep4-modelos-de-chaves";
-import { audioBase64 as ep5 } from "../dados/ep5-montagem-estruturas";
+// Serve os episódios de revisão em áudio. O MP3 fica guardado em base64
+// (.b64.txt) no repo — o conector do GitHub só aceita texto — e é lido do
+// disco em runtime para o build não precisar processar os arquivos grandes.
+import { readFile } from "fs/promises";
+import path from "path";
 
-const EPISODIOS: Record<string, string> = {
-  "ep1-chaves-e-estruturas.mp3": ep1,
-  "ep2-transformador.mp3": ep2,
-  "ep3-tarefas-comerciais.mp3": ep3,
-  "ep4-modelos-de-chaves.mp3": ep4,
-  "ep5-montagem-estruturas.mp3": ep5,
-};
+const EPISODIOS = new Set([
+  "ep1-chaves-e-estruturas",
+  "ep2-transformador",
+  "ep3-tarefas-comerciais",
+  "ep4-modelos-de-chaves",
+  "ep5-montagem-estruturas",
+]);
 
 export async function GET(
   _req: Request,
   { params }: { params: Promise<{ ep: string }> }
 ) {
   const { ep } = await params;
-  const b64 = EPISODIOS[ep];
-  if (!b64) return new Response("Episódio não encontrado", { status: 404 });
-  const bytes = Buffer.from(b64, "base64");
+  const nome = ep.replace(/\.mp3$/, "");
+  if (!EPISODIOS.has(nome)) {
+    return new Response("Episódio não encontrado", { status: 404 });
+  }
+  const b64 = await readFile(
+    path.join(process.cwd(), "app/audios/dados", `${nome}.b64.txt`),
+    "utf8"
+  );
+  const bytes = Buffer.from(b64.trim(), "base64");
   return new Response(bytes, {
     headers: {
       "Content-Type": "audio/mpeg",
