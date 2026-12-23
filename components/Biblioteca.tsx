@@ -299,14 +299,12 @@ export default function Biblioteca() {
 
         <section id="aba-audios" className={`painel ${aba === "audios" ? "ativa" : ""}`}>
           <h2>🎧 Revisão em áudio</h2>
-          <p className="jogo-subtitulo">Prova oral dos manuais CPFL para escutar no caminho, com a seção do manual citada. Revisão de estudo — não substitui o manual nem o procedimento em campo.</p>
+          <p className="jogo-subtitulo">Procedimentos dos manuais CPFL para escutar no caminho, com a seção do manual citada. Revisão de estudo — não substitui o manual nem o procedimento em campo.</p>
           <div className="lista-audios">
             {[
-              ["ep1-chaves-e-estruturas.mp3", "Episódio 1 · Chaves e estruturas", "7min09", "Limites de abertura sem DAC, ordem das fases, famílias N, M, B, T e U e teste da medição externa."],
-              ["ep2-transformador.mp3", "Episódio 2 · Transformador e redes desenergizadas", "6min47", "Manual 92483: APR, desenergização, aterramento e troca de transformador (seção 7.19)."],
-              ["ep3-tarefas-comerciais.mp3", "Episódio 3 · Tarefas técnicas comerciais", "6min16", "Manual 88802: inspeção, ligação, corte, religação, retirada, substituição e triagem."],
-              ["ep4-modelos-de-chaves.mp3", "Episódio 4 · Modelos de chaves", "6min02", "Manual 88862: os 8 modelos da seção 7, da faca ao tripolar a óleo."],
-              ["ep5-montagem-estruturas.mp3", "Episódio 5 · Montagem de estruturas e afastamentos", "6min40", "Manual 92473: cruzetas, derivações, beco, cruzamento aéreo e afastamentos mínimos."],
+              ["ep1-chaves-e-estruturas.mp3", "Procedimento 1 · Troca de cruzetas", "6min18", "Passo a passo: APR, desenergização e aterramento; fixação (6.2), famílias, tipos e espaçamentos (6.5) e afastamentos mínimos (6.11)."],
+              ["ep2-transformador.mp3", "Procedimento 2 · Troca de transformador", "6min57", "Substituição de transformador com talha (seção 7.19), depois de APR, placa de interdição, desenergização e aterramento."],
+              ["ep3-tarefas-comerciais.mp3", "Procedimento 3 · Substituição e instalação de medidores", "7min00", "Medidor do cliente (seções 6, 7.1, 7.2, 7.5 e 7.6) e medição externa (1.1 e 1.2). TC e TP não constam nos 5 manuais."],
             ].map(([arquivo, titulo, duracao, desc]) => (
               <article key={arquivo} className="audio-card">
                 <strong>{titulo}</strong>

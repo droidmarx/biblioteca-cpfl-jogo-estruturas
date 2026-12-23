@@ -8,8 +8,6 @@ const EPISODIOS = new Set([
   "ep1-chaves-e-estruturas",
   "ep2-transformador",
   "ep3-tarefas-comerciais",
-  "ep4-modelos-de-chaves",
-  "ep5-montagem-estruturas",
 ]);
 
 export async function GET(
