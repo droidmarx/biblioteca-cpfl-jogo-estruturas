@@ -254,7 +254,7 @@ export default function Biblioteca() {
         </div>
         <span id="placar-topo">⭐ {pontos} pts</span>
         <nav className="abas" aria-label="Seções principais">
-          {[["biblioteca", "📚", "Biblioteca"], ["perguntar", "💬", "Perguntar"], ["jogo", "🎮", "Jogo"]].map(([id, icone, rotulo]) => (
+          {[["biblioteca", "📚", "Biblioteca"], ["perguntar", "💬", "Perguntar"], ["audios", "🎧", "Áudios"], ["jogo", "🎮", "Jogo"]].map(([id, icone, rotulo]) => (
             <button key={id} type="button" className={`aba ${aba === id ? "ativa" : ""}`} data-aba={id} onClick={() => setAba(id)}><span className="aba-icone">{icone}</span><span>{rotulo}</span></button>
           ))}
         </nav>
@@ -294,6 +294,27 @@ export default function Biblioteca() {
           <div id="resposta" dangerouslySetInnerHTML={{ __html: resposta }} />
           <div id="historico-perguntas">
             {histPerguntas.length > 0 && <><h4>Perguntas recentes</h4><ul>{histPerguntas.slice(0, 6).map((p, i) => <li key={i}>{p}</li>)}</ul></>}
+          </div>
+        </section>
+
+        <section id="aba-audios" className={`painel ${aba === "audios" ? "ativa" : ""}`}>
+          <h2>🎧 Revisão em áudio</h2>
+          <p className="jogo-subtitulo">Prova oral dos manuais CPFL para escutar no caminho, com a seção do manual citada. Revisão de estudo — não substitui o manual nem o procedimento em campo.</p>
+          <div className="lista-audios">
+            {[
+              ["ep1-chaves-e-estruturas.mp3", "Episódio 1 · Chaves e estruturas", "7min09", "Limites de abertura sem DAC, ordem das fases, famílias N, M, B, T e U e teste da medição externa."],
+              ["ep2-transformador.mp3", "Episódio 2 · Transformador e redes desenergizadas", "6min47", "Manual 92483: APR, desenergização, aterramento e troca de transformador (seção 7.19)."],
+              ["ep3-tarefas-comerciais.mp3", "Episódio 3 · Tarefas técnicas comerciais", "6min16", "Manual 88802: inspeção, ligação, corte, religação, retirada, substituição e triagem."],
+              ["ep4-modelos-de-chaves.mp3", "Episódio 4 · Modelos de chaves", "6min02", "Manual 88862: os 8 modelos da seção 7, da faca ao tripolar a óleo."],
+              ["ep5-montagem-estruturas.mp3", "Episódio 5 · Montagem de estruturas e afastamentos", "6min40", "Manual 92473: cruzetas, derivações, beco, cruzamento aéreo e afastamentos mínimos."],
+            ].map(([arquivo, titulo, duracao, desc]) => (
+              <article key={arquivo} className="audio-card">
+                <strong>{titulo}</strong>
+                <span className="audio-duracao">{duracao}</span>
+                <p>{desc}</p>
+                <audio controls preload="none" src={`/audios/${arquivo}`} />
+              </article>
+            ))}
           </div>
         </section>
 

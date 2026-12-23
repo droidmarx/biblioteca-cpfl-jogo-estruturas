@@ -1759,3 +1759,12 @@ body{background:#071426;color:#eef4ff}
 #intro-legenda{color:#fde68a;font-size:clamp(17px,4.6vw,21px);font-weight:700;text-align:center}
 .intro-barra{height:6px;border-radius:999px;background:#1e3a66;overflow:hidden}
 #intro-progresso{height:100%;background:linear-gradient(90deg,#f59e0b,#fde047)}
+
+/* Áudios de revisão (aba nova) — barra de abas passa a 4 itens */
+.abas{grid-template-columns:repeat(4,1fr)}
+.lista-audios{display:grid;gap:14px;margin-top:14px}
+.audio-card{background:#0c1c31;border:1px solid #243a55;border-radius:18px;padding:18px 16px;color:#eef4ff}
+.audio-card strong{display:block;font-size:clamp(18px,4.8vw,22px);line-height:1.25;color:#fff}
+.audio-card .audio-duracao{display:inline-block;margin-top:6px;color:#f5b301;font-weight:700;font-size:14px;letter-spacing:.06em}
+.audio-card p{color:#b9c8e6;font-size:16px;line-height:1.5;margin:8px 0 12px}
+.audio-card audio{width:100%;min-height:48px}
